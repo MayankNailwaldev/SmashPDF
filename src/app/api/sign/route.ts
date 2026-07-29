@@ -1,0 +1,13 @@
+import { PDFDocument } from "pdf-lib";
+
+export async function POST(request: Request) {
+  try {
+    const { requireAuth } = await import("@/lib/middleware");
+    const user = requireAuth(request);
+    if (!user) return new Response(JSON.stringify({ error: "Unauthorized" }), { status: 401 });
+    const formData = await request.formData();
+    const file = formData.get("file") as any;
+    const sig = formData.get("signature") as any;
+    if (!file || !sig) {
+      return new Response(JSON.stringify({ error: "file and signature are required" }), { status: 400 });
+    }    const pageIndexRaw = formData.get("page") as string | null;    const pageIndex = pageIndexRaw ? parseInt(pageIndexRaw, 10) : 0;    const xRaw = formData.get("x") as string | null;    const yRaw = formData.get("y") as string | null;    const fileBytes = await file.arrayBuffer();    const sigBytes = await sig.arrayBuffer();    const pdf = await PDFDocument.load(fileBytes);    // embed signature (try PNG then JPG)    let embedded: any;    const sigType = (sig.type || "").toLowerCase();    if (sigType.includes("png")) {      embedded = await pdf.embedPng(sigBytes);    } else {      embedded = await pdf.embedJpg(sigBytes);    }    const pages = pdf.getPages();    const page = pages[Math.min(Math.max(pageIndex, 0), pages.length - 1)];    const { width: pW, height: pH } = page.getSize();    // default placement: bottom-right with margin    const desiredWidth = Math.min(200, pW * 0.25);    const scale = desiredWidth / (embedded.width || desiredWidth);    const imgW = (embedded.width || desiredWidth) * scale;    const imgH = (embedded.height || desiredWidth * 0.5) * scale;    const margin = 36;    const x = xRaw ? parseFloat(xRaw) : pW - imgW - margin;    const y = yRaw ? parseFloat(yRaw) : margin;    page.drawImage(embedded, {      x,      y,      width: imgW,      height: imgH,    });    const out = await pdf.save();    if (process.env.S3_BUCKET) {      const { uploadBuffer } = await import("@/lib/s3");      const key = `signed/${Date.now()}-signed.pdf`;      await uploadBuffer(key, out as unknown as ArrayBuffer, "application/pdf");      return new Response(JSON.stringify({ s3Path: `s3://${process.env.S3_BUCKET}/${key}` }), { status: 200 });    }    return new Response(out as unknown as ArrayBuffer, {      status: 200,      headers: {        "Content-Type": "application/pdf",        "Content-Disposition": "attachment; filename=signed.pdf",      },    });  } catch (err) {    // eslint-disable-next-line no-console    console.error("API sign error", err);    return new Response(JSON.stringify({ error: "Internal Server Error" }), { status: 500 });  }}
