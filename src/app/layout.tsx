@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://smashpdf.vercel.app"),
+  metadataBase: new URL("https://smashpdf.online"),
 
   title: {
     default: "SmashPDF - Free Online PDF Tools",
@@ -40,12 +40,16 @@ export const metadata: Metadata = {
 
   creator: "SmashPDF",
 
+  verification: {
+    google: "FxLgV6FkBcJ1LM7YOSS6gJ7rFmBzvDWWxgn_y-qw4qg",
+  },
+
   openGraph: {
     title: "SmashPDF",
     description: "Browser-based PDF tools for secure, instant PDF editing and conversion.",
     siteName: "SmashPDF",
     type: "website",
-    url: "https://smashpdf.vercel.app",
+    url: "https://smashpdf.online",
     images: [
       {
         url: "/favicon.ico",
