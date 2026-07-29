@@ -9,9 +9,15 @@ export default function Footer() {
             <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">Fast, private PDF tools for everyone.</p>
           </div>
 
-          <div className="flex gap-6">
+          <div className="flex flex-wrap gap-6">
             <Link href="/contact" className="text-sm text-slate-700 hover:text-blue-600 dark:text-slate-300 dark:hover:text-blue-400">
               Contact
+            </Link>
+            <Link href="/privacy-policy" className="text-sm text-slate-700 hover:text-blue-600 dark:text-slate-300 dark:hover:text-blue-400">
+              Privacy Policy
+            </Link>
+            <Link href="/terms-of-service" className="text-sm text-slate-700 hover:text-blue-600 dark:text-slate-300 dark:hover:text-blue-400">
+              Terms of Service
             </Link>
           </div>
         </div>
