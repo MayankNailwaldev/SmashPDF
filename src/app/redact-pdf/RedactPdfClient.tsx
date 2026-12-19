@@ -3,7 +3,6 @@
 import { useRef, useState } from "react";
 import type { PointerEvent } from "react";
 import Image from "next/image";
-import { PDFDocument } from "pdf-lib";
 import FileUpload from "@/components/upload/FileUpload";
 import { downloadBlob } from "@/lib/download-file";
 import { getPdfBaseName, validatePdfFile } from "@/lib/client-file-validation";
@@ -156,6 +155,7 @@ export default function RedactPdfPage() {
     setOutput(null);
     let destroyLoadingTask: (() => Promise<void>) | null = null;
     try {
+      const { PDFDocument } = await import("pdf-lib");
       const pdfjs = await import("pdfjs-dist/legacy/build/pdf");
       pdfjs.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
       const loadingTask = pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()) });

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Menu, Moon, Sun, X } from "lucide-react";
@@ -52,19 +53,20 @@ export default function Navbar() {
   const [focusedIndex, setFocusedIndex] = useState<number>(-1);
   const focusedIndexRef = useRef<number>(-1);
   const toolsRef = useRef<HTMLDivElement | null>(null);
+  const filteredTools = tools.filter((tool) => tool.title.toLowerCase().includes(searchTerm.toLowerCase()));
+  const activeFocusedIndex = (toolsOpen || open) && focusedIndex >= 0 && focusedIndex < filteredTools.length
+    ? focusedIndex
+    : -1;
 
   useEffect(() => {
-    const filtered = tools.filter((tool) => tool.title.toLowerCase().includes(searchTerm.toLowerCase()));
     if (!toolsOpen) {
       focusedIndexRef.current = -1;
-      setFocusedIndex(-1);
       return;
     }
-    if (focusedIndexRef.current >= filtered.length) {
-      focusedIndexRef.current = Math.max(filtered.length - 1, 0);
-      setFocusedIndex(focusedIndexRef.current);
+    if (focusedIndexRef.current >= filteredTools.length) {
+      focusedIndexRef.current = Math.max(filteredTools.length - 1, 0);
     }
-  }, [searchTerm, toolsOpen]);
+  }, [filteredTools.length, searchTerm, toolsOpen]);
 
   useEffect(() => {
     if (!toolsOpen) return;
@@ -93,7 +95,7 @@ export default function Navbar() {
     <header className={`sticky top-0 z-50 border-b backdrop-blur ${headerClass}`}>
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-3 py-2 sm:px-6 sm:py-3 lg:px-8">
         <Link href="/" className={`flex items-center gap-3 rounded-full px-2 py-2 transition ${isDark ? "text-slate-100 hover:bg-slate-800" : "text-slate-900 hover:bg-slate-100"}`}>
-          <img src="/logo.svg" alt="SmashPDF logo" className="h-10 w-10 rounded-full object-contain shadow-sm" />
+          <Image src="/logo.svg" alt="SmashPDF logo" width={40} height={40} className="h-10 w-10 rounded-full object-contain shadow-sm" />
           <div className="leading-tight">
             <div className="text-lg font-semibold tracking-tight">SmashPDF</div>
             <div className={`text-sm ${isDark ? "text-slate-400" : "text-slate-500"}`}>PDF Tools</div>
@@ -113,9 +115,17 @@ export default function Navbar() {
             value={searchTerm}
             onChange={(e) => {
               setSearchTerm(e.target.value);
+              focusedIndexRef.current = -1;
+              setFocusedIndex(-1);
               setToolsOpen(true);
             }}
-            onFocus={() => setToolsOpen(true)}
+            onFocus={() => {
+              if (!toolsOpen) {
+                focusedIndexRef.current = -1;
+                setFocusedIndex(-1);
+              }
+              setToolsOpen(true);
+            }}
             onKeyDown={(e) => {
               const filtered = tools.filter((tool) => tool.title.toLowerCase().includes(searchTerm.toLowerCase()));
               if (e.key === "Enter") {
@@ -157,7 +167,14 @@ export default function Navbar() {
 
           <button
             type="button"
-            onClick={() => setToolsOpen((value) => !value)}
+            onClick={() => {
+              const next = !toolsOpen;
+              setToolsOpen(next);
+              if (!next) {
+                focusedIndexRef.current = -1;
+                setFocusedIndex(-1);
+              }
+            }}
             className={`rounded-full px-3 py-2 font-medium transition ${linkClass}`}
             aria-haspopup="true"
             aria-expanded={toolsOpen}
@@ -177,9 +194,9 @@ export default function Navbar() {
                     key={tool.slug}
                     href={tool.slug}
                     role="option"
-                    aria-selected={focusedIndex === idx}
+                    aria-selected={activeFocusedIndex === idx}
                     tabIndex={-1}
-                    className={`block border-b border-slate-100 px-4 py-3 text-sm transition dark:border-slate-800 ${focusedIndex === idx ? "bg-blue-600 text-white" : (isDark ? "text-slate-200" : "text-slate-700")} hover:bg-blue-600 hover:text-white`}
+                    className={`block border-b border-slate-100 px-4 py-3 text-sm transition dark:border-slate-800 ${activeFocusedIndex === idx ? "bg-blue-600 text-white" : (isDark ? "text-slate-200" : "text-slate-700")} hover:bg-blue-600 hover:text-white`}
                     onMouseEnter={() => {
                       focusedIndexRef.current = idx;
                       setFocusedIndex(idx);
@@ -230,7 +247,14 @@ export default function Navbar() {
             className={`inline-flex items-center rounded-full border p-2.5 md:hidden ${buttonClass}`}
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
-            onClick={() => setOpen((v) => !v)}
+            onClick={() => {
+              const next = !open;
+              setOpen(next);
+              if (!next) {
+                focusedIndexRef.current = -1;
+                setFocusedIndex(-1);
+              }
+            }}
           >
             {open ? <X size={18} /> : <Menu size={18} />}
           </button>
@@ -321,7 +345,7 @@ export default function Navbar() {
                       href={tool.slug}
                       data-mobile-idx={idx}
                       tabIndex={-1}
-                      className={`block rounded-2xl px-4 py-3 ${isDark ? "text-slate-200" : "text-slate-700"} transition hover:bg-blue-600 hover:text-white ${focusedIndex === idx ? "bg-blue-600 text-white" : ""}`}
+                      className={`block rounded-2xl px-4 py-3 ${isDark ? "text-slate-200" : "text-slate-700"} transition hover:bg-blue-600 hover:text-white ${activeFocusedIndex === idx ? "bg-blue-600 text-white" : ""}`}
                       onMouseEnter={() => {
                         focusedIndexRef.current = idx;
                         setFocusedIndex(idx);

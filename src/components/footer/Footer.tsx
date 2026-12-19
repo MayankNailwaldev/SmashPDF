@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 
 export default function Footer() {
   return (
@@ -7,7 +8,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div>
             <div className="flex items-center gap-3">
-              <img src="/logo.svg" alt="SmashPDF logo" className="h-10 w-10 rounded-full object-contain" />
+              <Image src="/logo.svg" alt="SmashPDF logo" width={40} height={40} className="h-10 w-10 rounded-full object-contain" />
               <div>
                 <div className="text-lg font-semibold">SmashPDF</div>
                 <div className="text-sm text-slate-300">Fast, private PDF tools in your browser</div>

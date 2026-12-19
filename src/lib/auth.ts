@@ -3,15 +3,31 @@ import bcrypt from "bcryptjs";
 
 const JWT_SECRET = process.env.JWT_SECRET || "change-me-dev-secret";
 
-export function signToken(payload: any, opts?: jwt.SignOptions) {
-  return jwt.sign(payload, JWT_SECRET, { expiresIn: "7d", ...(opts || {}) });
+export type StoredUser = { email: string; passwordHash: string };
+
+export function isStoredUser(value: unknown): value is StoredUser {
+  return typeof value === "object" && value !== null &&
+    "email" in value && typeof value.email === "string" &&
+    "passwordHash" in value && typeof value.passwordHash === "string";
 }
 
-export function verifyToken(token: string) {
+export function signToken(payload: jwt.JwtPayload, opts?: jwt.SignOptions) {
+  return jwt.sign(payload, JWT_SECRET, { expiresIn: "7d", ...opts });
+}
+
+export function verifyToken(token: string): jwt.JwtPayload | null {
   try {
-    return jwt.verify(token, JWT_SECRET) as any;
-  } catch (err) {    return null;  }}
+    const decoded = jwt.verify(token, JWT_SECRET);
+    return typeof decoded === "string" ? null : decoded;
+  } catch {
+    return null;
+  }
+}
 
-export async function hashPassword(password: string) {  return bcrypt.hash(password, 10);}
+export async function hashPassword(password: string) {
+  return bcrypt.hash(password, 10);
+}
 
-export async function comparePassword(password: string, hash: string) {  return bcrypt.compare(password, hash);}
+export async function comparePassword(password: string, hash: string) {
+  return bcrypt.compare(password, hash);
+}

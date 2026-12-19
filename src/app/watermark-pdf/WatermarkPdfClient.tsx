@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
-import { PDFDocument, StandardFonts, rgb, degrees } from "pdf-lib";
+import { useEffect, useRef, useState } from "react";
+import type { PDFPageProxy } from "pdfjs-dist/types/src/display/api";
 import FileUpload from "@/components/upload/FileUpload";
-import { generatePdfThumbnails, parsePdfError } from "@/lib/pdf-utils";
+import { parsePdfError } from "@/lib/pdf-utils";
 
 const pageNumberPositions = [
   { value: "bottom-center", label: "Bottom center" },
@@ -57,10 +57,7 @@ const clamp = (value: number, min: number, max: number) => Math.max(min, Math.mi
 
 export default function WatermarkPdfClient() {
   const [file, setFile] = useState<File | null>(null);
-  const [pagePreview, setPagePreview] = useState<Thumbnail | null>(null);
-  const [previewPage, setPreviewPage] = useState<any | null>(null);
   const [thumbnails, setThumbnails] = useState<Thumbnail[]>([]);
-  const [selectedPages, setSelectedPages] = useState<Set<number>>(new Set());
   const [isLoadingPreview, setIsLoadingPreview] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
   const [loadingMessage, setLoadingMessage] = useState("");
@@ -76,15 +73,13 @@ export default function WatermarkPdfClient() {
   const [watermarkEnabled, setWatermarkEnabled] = useState(true);
   const [pageNumbersEnabled, setPageNumbersEnabled] = useState(true);
   const previewCanvasRef = useRef<HTMLCanvasElement | null>(null);
-  const [firstPageData, setFirstPageData] = useState<{ width: number; height: number; page: any } | null>(null);
+  const [firstPageData, setFirstPageData] = useState<{ width: number; height: number; page: PDFPageProxy } | null>(null);
 
   const pageCount = thumbnails.length;
 
   const onFiles = async (files: File[]) => {
     setError(null);
-    setPagePreview(null);
     setThumbnails([]);
-    setSelectedPages(new Set());
     setFirstPageData(null);
     setFile(files[0]);
   };
@@ -103,7 +98,6 @@ export default function WatermarkPdfClient() {
 
       try {
         const pdfjs = await import("pdfjs-dist/legacy/build/pdf");
-        // @ts-ignore
         pdfjs.GlobalWorkerOptions.workerSrc = `/pdf.worker.min.mjs`;
         const array = await file.arrayBuffer();
         const doc = await pdfjs.getDocument({ data: array }).promise;
@@ -131,8 +125,6 @@ export default function WatermarkPdfClient() {
         }
 
         if (!canceled) {
-          setSelectedPages(new Set(nextThumbnails.map((item) => item.pageNumber)));
-          setPagePreview(nextThumbnails[0] ?? null);
           const first = await doc.getPage(1);
           const firstViewport = first.getViewport({ scale: 1.5 });
           setFirstPageData({ width: firstViewport.width, height: firstViewport.height, page: first });
@@ -184,7 +176,7 @@ export default function WatermarkPdfClient() {
       }
       pageCanvas.width = viewport.width;
       pageCanvas.height = viewport.height;
-      await firstPageData.page.render({ canvasContext: pageContext, viewport }).promise;
+      await firstPageData.page.render({ canvas: pageCanvas, canvasContext: pageContext, viewport }).promise;
       context.clearRect(0, 0, canvas.width, canvas.height);
       context.drawImage(pageCanvas, 0, 0);
 
@@ -236,6 +228,7 @@ export default function WatermarkPdfClient() {
     setError(null);
 
     try {
+      const { PDFDocument, StandardFonts, rgb, degrees } = await import("pdf-lib");
       const array = await file.arrayBuffer();
       const pdfDoc = await PDFDocument.load(array);
       const helveticaFont = await pdfDoc.embedFont(StandardFonts.Helvetica);

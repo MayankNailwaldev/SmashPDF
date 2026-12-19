@@ -24,7 +24,11 @@
 
 ## Phase 5 — Performance, accessibility, and quality
 
-**Remaining:** Audit heavy-library lazy loading and mobile performance; reach and measure Lighthouse targets; complete keyboard/focus/contrast and 360px reviews; add custom 404 and error boundaries; finish automated tests for merge, split, compress, rotate, protect, and unlock; add CI for tests, lint, and build. A JavaScript-disabled notice is present. Full-repository lint has not been made clean.
+**Completed in this pass:** Added dynamic imports for PDF-lib work in Compress, Redact, OCR, and Watermark; PDF.js and Tesseract remain dynamically loaded where used. Added visible focus indicators, corrected Navbar focus-index handling, improved main landmarks and logo image handling, custom 404 and error boundaries, a TypeScript check, browser tests for merge/split/compress/rotate/protect/unlock, and CI for lint, type-check, build, and those tests. The JavaScript-disabled notice was already present.
+
+**Accessibility and mobile checks:** At 360px, checked the homepage, Merge, Compress, and Image to PDF for horizontal overflow; none was observed. Keyboard Tab navigation visibly focuses the logo link and dark-mode toggle. Adjusted the primary blue to improve white-text contrast without changing the layout.
+
+**Still remaining:** Run Lighthouse on mobile for the homepage, Merge, Compress, and Image to PDF; complete a comprehensive keyboard, alt-text, and light/dark contrast audit; and get a successful run of the browser test suite on CI. Local Puppeteer execution is blocked because Windows Application Control prevents Chrome from launching. No Lighthouse scores are available yet.
 
 ## Validation notes
 
@@ -55,3 +59,9 @@
 ### Task 3 — Blog dates
 
 **Completed:** The user confirmed all dates currently listed in `src/app/blog/posts-data.ts`. No publication dates were changed.
+
+### Task 4 — Phase 5 quality work
+
+**Implemented:** Lazy-loaded heavy PDF libraries in tool actions; added global keyboard focus styling and Navbar focus handling; corrected homepage/root main landmarks and logo images; added a custom 404 and error boundaries; added a Puppeteer sample-PDF suite for merge, split, compress, rotate, protect, and unlock; and added CI steps for lint, type-check, build, and browser tests.
+
+**Verification:** `npm run lint` passes with two existing warnings (blog index `<img>` and Google Tag Manager script); `npm run typecheck`, `npm run build`, `node --check scripts/test-pdf-tools.mjs`, and `git diff --check` pass. At 360px, the homepage, Merge, Compress, and Image to PDF had no horizontal overflow; keyboard focus was visible on the logo link and dark-mode toggle. Local browser tests could not start because Windows Application Control blocked Chrome, so successful CI execution remains outstanding. Lighthouse was not run and scores are unavailable because a compatible local Chrome runner was not available.

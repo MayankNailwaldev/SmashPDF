@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint",
+    "lint": "eslint src --ignore-pattern \"**/*.d.ts\"",
+    "typecheck": "tsc --noEmit",
+    "test:tools": "node scripts/test-pdf-tools.mjs",
     "generate-samples": "node scripts/generate-samples.js",
     "check-ocr": "node scripts/check-ocr.js"
   },

@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { PDFDocument } from "pdf-lib";
 import FileUpload from "@/components/upload/FileUpload";
 import { downloadBlob } from "@/lib/download-file";
 import { getPdfBaseName, validatePdfFile } from "@/lib/client-file-validation";
@@ -59,6 +58,7 @@ export default function OcrPdfPage() {
       destroyLoadingTask = () => loadingTask.destroy();
       const source = await loadingTask.promise;
       const tesseract = await import("tesseract.js");
+      const { PDFDocument } = await import("pdf-lib");
       let activePageNumber = 0;
       worker = await tesseract.createWorker({
         logger: (event: { status: string; progress: number }) => {

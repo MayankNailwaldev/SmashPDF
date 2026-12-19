@@ -106,10 +106,10 @@ export default function RootLayout({
         </noscript>
         <Navbar />
         <ProcessingBadge />
-        <main className="flex-1">
+        <div className="flex-1">
           {children}
           <ToolSeoContent />
-        </main>
+        </div>
         <Footer />
         <Analytics />
       </body>

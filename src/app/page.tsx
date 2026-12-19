@@ -4,10 +4,10 @@ import PopularTools from "@/components/home/PopularTools";
 
 export default function Home() {
   return (
-    <>
+    <main>
       <Hero />
       <TopTools />
       <PopularTools />
-    </>
+    </main>
   );
 }
