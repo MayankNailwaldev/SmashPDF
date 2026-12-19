@@ -1,10 +1,10 @@
 # SmashPDF
 
-SmashPDF is a Next.js PDF toolkit. Most document operations run in the browser; Protect PDF, Unlock PDF, Sign PDF, and text-extraction workflows upload files to the SmashPDF server. Each tool page shows its processing location and relevant limitations.
+SmashPDF is a Next.js PDF toolkit. Most document operations run in the browser; Sign PDF and text-extraction workflows upload files to the SmashPDF server. Each tool page shows its processing location and relevant limitations. Protect PDF and Unlock PDF use AES-256 encryption and decryption in a browser worker.
 
 ## Local development
 
-Requirements: Node.js 20 or later, npm, and qpdf on `PATH` for Protect PDF and Unlock PDF.
+Requirements: Node.js 20 or later and npm.
 
 ```powershell
 npm ci
@@ -12,19 +12,9 @@ Copy-Item .env.example .env.local
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). The `predev` and `prestart` scripts check qpdf and log an error if it is missing; the rest of the site remains available.
+Open [http://localhost:3000](http://localhost:3000).
 
 ## Server dependencies
-
-### qpdf (required for Protect PDF and Unlock PDF)
-
-Install qpdf and make sure `qpdf --version` works in the same environment that runs Next.js:
-
-- Windows: install with Chocolatey (`choco install qpdf`) or Scoop (`scoop install qpdf`).
-- macOS: `brew install qpdf`.
-- Debian or Ubuntu: `sudo apt install qpdf`.
-
-Restart the development server after installing qpdf so the startup check can detect it.
 
 ### Ghostscript (optional)
 
@@ -38,8 +28,8 @@ The current Compress PDF tool uses browser-side processing and does not require 
 
 - Server-uploaded PDFs are limited to 50 MB and checked for a PDF file signature.
 - File-processing API routes allow 10 requests per IP address per 15-minute window on each running server instance. Use a host-level/shared limiter when running multiple instances.
-- Protect PDF and Unlock PDF work in a unique temporary directory. The request removes that directory when it finishes; a janitor checks every five minutes and removes stale job directories older than 15 minutes.
 - Server operations return output in the response rather than storing it in S3. In-memory request data is released when processing ends.
+- Protect PDF and Unlock PDF encrypt/decrypt locally in a browser worker using AES-256. Neither tool uploads the PDF or passwords.
 - Translation is opt-in. After consent, the PDF is uploaded to SmashPDF for text extraction and extracted text may be sent to Google Translate or MyMemory.
 - Browser-only tools process data on the user's device. Browser memory and device capacity can limit very large documents.
 - OCR PDF runs Tesseract.js in a browser worker. Its engine and language assets may be downloaded by the browser; document pages are not sent to the OCR provider.
@@ -76,6 +66,6 @@ npm run build
 
 ## Deployment
 
-Deploy as a Node.js Next.js application. Install qpdf in the runtime image or host environment if Protect PDF and Unlock PDF should be enabled. Configure SMTP variables in the hosting dashboard to enable server delivery from the contact form. Configure domain email DNS (SPF, DKIM, and DMARC) with your email provider. Add or confirm the Google Search Console property for `https://smashpdf.online` and verify the configured Search Console token.
+Deploy as a Node.js Next.js application. Protect PDF and Unlock PDF run in the browser and do not require server-side PDF binaries. Configure SMTP variables in the hosting dashboard to enable server delivery from the contact form. Configure domain email DNS (SPF, DKIM, and DMARC) with your email provider. Add or confirm the Google Search Console property for `https://smashpdf.online` and verify the configured Search Console token.
 
 The privacy policy describes processing paths, cleanup behavior, analytics, advertising, and external translation providers.

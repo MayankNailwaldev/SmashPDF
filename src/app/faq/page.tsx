@@ -22,11 +22,15 @@ export const metadata: Metadata = {
 const questions = [
   {
     question: "Where are my files processed?",
-    answer: "Each tool page has a processing badge. Browser-based tools keep the selected document on your device. Protect PDF, Unlock PDF, Sign PDF, PDF text extraction, Summarize PDF, and Translate PDF upload a PDF to SmashPDF for processing.",
+    answer: "Each tool page has a processing badge. Browser-based tools, including Protect PDF and Unlock PDF, keep the selected document on your device. Sign PDF, PDF text extraction, Summarize PDF, and Translate PDF upload a PDF to SmashPDF for processing.",
   },
   {
     question: "How long are uploaded files retained?",
     answer: "Successful server requests remove temporary files when processing finishes. A cleanup job checks every five minutes and removes stale workspaces older than 15 minutes. Hosting systems may keep operational request logs under their own retention policies.",
+  },
+  {
+    question: "How do Protect PDF and Unlock PDF handle passwords?",
+    answer: "Protect PDF uses AES-256 encryption in a browser worker. You can set a user password and optionally an owner password. Unlock PDF requires a known password and reports when a PDF is not encrypted or the password is wrong. Files and passwords stay in your browser. The unlocked copy is rebuilt from its pages, so interactive forms, bookmarks, attachments, and some metadata may not be retained.",
   },
   {
     question: "What is the maximum PDF file size?",

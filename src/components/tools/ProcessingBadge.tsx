@@ -3,8 +3,6 @@
 import { usePathname } from "next/navigation";
 
 const serverProcessedPaths = new Set([
-  "/protect-pdf",
-  "/unlock-pdf",
   "/sign-pdf",
   "/pdf-to-word",
   "/pdf-to-excel",

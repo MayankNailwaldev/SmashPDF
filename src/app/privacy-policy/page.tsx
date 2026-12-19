@@ -33,10 +33,10 @@ export default function PrivacyPolicyPage() {
         <section className="mt-10">
           <h2 className="text-2xl font-semibold text-slate-900 dark:text-white">How files are processed</h2>
           <p className="mt-4 text-slate-600 dark:text-slate-300">
-            Browser-based tools process files on your device. This includes Image to PDF, Merge PDF, Split PDF, Compress PDF, PDF to Image, Rotate PDF, Extract Pages, Watermark PDF, OCR PDF, Delete Pages, Reorder Pages, Crop PDF, Redact PDF, PDF to PowerPoint, HTML to PDF, Word to PDF, and Excel to PDF. They do not upload the selected document to SmashPDF.
+            Browser-based tools process files on your device. This includes Image to PDF, Merge PDF, Split PDF, Compress PDF, PDF to Image, Rotate PDF, Extract Pages, Watermark PDF, Protect PDF, Unlock PDF, OCR PDF, Delete Pages, Reorder Pages, Crop PDF, Redact PDF, PDF to PowerPoint, HTML to PDF, Word to PDF, and Excel to PDF. Protect PDF uses AES-256 encryption in a browser worker; Unlock PDF decrypts a file with its known password in a browser worker. Neither tool uploads the PDF or passwords to SmashPDF.
           </p>
           <p className="mt-4 text-slate-600 dark:text-slate-300">
-            Protect PDF, Unlock PDF, Sign PDF, PDF to Word, PDF to Excel, Summarize PDF, and Translate PDF upload a source PDF to SmashPDF for processing or text extraction. Server uploads are limited to 50 MB. Successful requests remove temporary files when processing finishes; a cleanup job checks every five minutes and removes stale workspaces older than 15 minutes. Hosting systems may retain request metadata under their own operational logging policies.
+            Sign PDF, PDF to Word, PDF to Excel, Summarize PDF, and Translate PDF upload a source PDF to SmashPDF for processing or text extraction. Server uploads are limited to 50 MB. Successful requests remove temporary files when processing finishes; a cleanup job checks every five minutes and removes stale workspaces older than 15 minutes. Hosting systems may retain request metadata under their own operational logging policies.
           </p>
         </section>
 

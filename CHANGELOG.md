@@ -13,10 +13,11 @@
 
 - Updated privacy and terms copy to describe file processing, retention, analytics, advertising, cookies, translation providers, and external blog images.
 - Updated setup documentation for server dependencies and environment configuration.
+- Moved Protect PDF and Unlock PDF to browser-side AES-256 processing in a background worker; removed their server APIs and qpdf runtime dependency.
 - Kept Google Analytics, Google AdSense, and Vercel Analytics; no Umami integration was added.
 
 ### Operational notes
 
-- Protect PDF and Unlock PDF require qpdf to be available on the server.
+- Protect PDF and Unlock PDF require a modern browser with Web Crypto support; they no longer depend on server-side PDF binaries.
 - Server cleanup targets abandoned temporary workspaces older than 15 minutes; deployment behavior should be confirmed for the selected hosting platform.
 - Blog publication dates are retained from the existing content data and still need confirmation against the original publishing records.

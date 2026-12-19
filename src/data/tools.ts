@@ -65,14 +65,14 @@ export const tools = [
   {
     id: 10,
     title: "Protect PDF",
-    description: "Encrypt a PDF with a password (server-side).",
+    description: "Encrypt a PDF with AES-256 locally in your browser.",
     icon: "🔒",
     slug: "/protect-pdf",
   },
   {
     id: 11,
     title: "Unlock PDF",
-    description: "Remove password protection from a known-password PDF (server-side).",
+    description: "Unlock a PDF locally using its known password.",
     icon: "🗝️",
     slug: "/unlock-pdf",
   },

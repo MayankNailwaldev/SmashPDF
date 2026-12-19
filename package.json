@@ -3,10 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "predev": "node scripts/check-server-deps.mjs",
     "dev": "next dev",
     "build": "next build",
-    "prestart": "node scripts/check-server-deps.mjs",
     "start": "next start",
     "lint": "eslint",
     "generate-samples": "node scripts/generate-samples.js",
@@ -14,6 +12,7 @@
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1096.0",
+    "@cantoo/pdf-lib": "^2.11.1",
     "@swc/helpers": "^0.5.23",
     "@types/xlsx": "^0.0.35",
     "@vercel/analytics": "^2.0.1",
@@ -32,7 +31,6 @@
     "pdfjs-dist": "^6.1.200",
     "pptxgenjs": "^4.0.1",
     "puppeteer": "^25.4.0",
-    "qpdf-wasm": "^0.1.0",
     "react": "19.2.4",
     "react-dom": "19.2.4",
     "react-dropzone": "^19.1.1",

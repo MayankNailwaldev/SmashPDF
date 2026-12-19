@@ -4,11 +4,11 @@
 
 **Implemented:** Processing-location badges; a centralized public contact address; PDF signature validation and 50 MB server upload limits; in-memory per-IP rate limiting; temporary workspaces and stale-file cleanup; removal of server output storage branches; translation consent before upload/provider sharing; updated privacy policy and terms.
 
-**Operational notes:** Successful requests remove temporary files at completion. A five-minute janitor targets stale workspaces older than 15 minutes. The in-memory rate limiter is per application instance, so production deployments with multiple instances need a shared or host-level limiter. qpdf is required for Protect PDF and Unlock PDF.
+**Operational notes:** Successful server requests remove temporary files at completion. A five-minute janitor targets stale workspaces older than 15 minutes. The in-memory rate limiter is per application instance, so production deployments with multiple instances need a shared or host-level limiter. Protect PDF and Unlock PDF now process locally in browser workers using AES-256.
 
 ## Phase 2 — User-facing copy and setup
 
-**Implemented:** Removed developer-facing qpdf setup messages from tool UI; added startup dependency checks; documented setup, environment variables, qpdf, Ghostscript, upload limits, and cleanup; centralized `mayank@smashpdf.online`; corrected title patterns, tool icons, dark-mode toggle semantics, and placeholder image alt text.
+**Implemented:** Removed developer-facing dependency setup messages from tool UI; documented setup, environment variables, Ghostscript, upload limits, and cleanup; centralized `mayank@smashpdf.online`; corrected title patterns, tool icons, dark-mode toggle semantics, and placeholder image alt text.
 
 ## Phase 3 — Tool improvements
 
@@ -38,3 +38,11 @@
 - Keep Google Analytics, Google AdSense, and Vercel Analytics; do not add Umami.
 - Translation keeps Google Translate with MyMemory fallback and requires explicit consent before upload/provider sharing.
 - Redaction uses browser-side rasterization; output pages become image-only and are no longer searchable/selectable.
+
+## Follow-up tasks
+
+### Task 1 — Browser-side Protect PDF and Unlock PDF
+
+**Completed:** Replaced server-side Protect/Unlock with AES-256 encryption/decryption in a browser worker using `@cantoo/pdf-lib`; removed the server APIs and dependency check; updated tool copy, FAQs, privacy wording, processing badges, and setup docs. Unlock requires a known password, reports unencrypted input and wrong passwords, and rebuilds an unlocked copy from its pages. Some interactive/document-level features may not carry over.
+
+**Verification:** Sample-PDF checks passed for AES-256 protection, user and owner passwords, wrong-password rejection, correct-password unlock, plain-PDF detection, and page preservation. `npm run build` passes. It still reports the existing `@screen` CSS warning scheduled for Task 2.
