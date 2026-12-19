@@ -27,17 +27,17 @@ export default function Hero() {
         <div className="mt-12 grid gap-4 md:grid-cols-3">
           <div className="rounded-3xl bg-white p-5 text-left shadow-sm dark:bg-slate-900 sm:p-6">
             <p className="text-3xl">🛡️</p>
-            <h3 className="mt-4 text-xl font-semibold text-slate-900 dark:text-white">Know where files go</h3>
+            <h2 className="mt-4 text-xl font-semibold text-slate-900 dark:text-white">Know where files go</h2>
             <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">Every tool labels whether your file stays in your browser or is uploaded for server processing.</p>
           </div>
           <div className="rounded-3xl bg-white p-5 text-left shadow-sm dark:bg-slate-900 sm:p-6">
             <p className="text-3xl">⚡</p>
-            <h3 className="mt-4 text-xl font-semibold text-slate-900 dark:text-white">Instant processing</h3>
+            <h2 className="mt-4 text-xl font-semibold text-slate-900 dark:text-white">Instant processing</h2>
             <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">Browser-based tools process files on your device without an upload step.</p>
           </div>
           <div className="rounded-3xl bg-white p-5 text-left shadow-sm dark:bg-slate-900 sm:p-6">
             <p className="text-3xl">💯</p>
-            <h3 className="mt-4 text-xl font-semibold text-slate-900 dark:text-white">No sign-ups</h3>
+            <h2 className="mt-4 text-xl font-semibold text-slate-900 dark:text-white">No sign-ups</h2>
             <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">Use the tools immediately with no login required and no hidden fees.</p>
           </div>
           <p className="mt-8 text-sm text-slate-600 dark:text-slate-400">

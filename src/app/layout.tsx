@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/footer/Footer";
 import ProcessingBadge from "@/components/tools/ProcessingBadge";
 import ToolSeoContent from "@/components/seo/ToolSeoContent";
-import { Analytics } from "@vercel/analytics/next";
+import LazyAnalytics from "@/components/analytics/LazyAnalytics";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -81,22 +82,25 @@ export default function RootLayout({
     >
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <script
-          async
+        <Script
+          id="adsense"
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2001698435954114"
           crossOrigin="anonymous"
-        ></script>
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-N04QTBQ25S"></script>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
+          strategy="lazyOnload"
+        />
+        <Script id="google-analytics-init" strategy="lazyOnload">
+          {`
               window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', 'G-N04QTBQ25S');
-            `,
-          }}
-        ></script>
+              window.gtag = function(){window.dataLayer.push(arguments);};
+              window.gtag('js', new Date());
+              window.gtag('config', 'G-N04QTBQ25S');
+          `}
+        </Script>
+        <Script
+          id="google-analytics"
+          src="https://www.googletagmanager.com/gtag/js?id=G-N04QTBQ25S"
+          strategy="lazyOnload"
+        />
       </head>
       <body className="min-h-full flex min-h-screen flex-col">
         <noscript>
@@ -111,7 +115,7 @@ export default function RootLayout({
           <ToolSeoContent />
         </div>
         <Footer />
-        <Analytics />
+        <LazyAnalytics />
       </body>
     </html>
   );
