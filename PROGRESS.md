@@ -20,7 +20,7 @@
 
 **Finished so far:** Added unique metadata, canonical URLs, Open Graph images, and Twitter cards for all 24 tool routes; verified each tool guide renders 400–600 words (521–594) with real H2/H3 headings and five FAQs; added WebApplication, FAQPage, and BreadcrumbList JSON-LD for tools; added FAQPage schema to the FAQ page and Article schema plus related-tool links to blog posts; removed the repeated blog tagline; created a 1200×630 PNG site image and converted six SVG blog illustrations into 1200×630 PNGs; added article metadata and unique excerpts; generated a sitemap covering tools, blog posts, and legal pages; corrected robots.txt; added About and FAQ pages and the free/advertising funding note. Search Console verification metadata was already present and remains configured. Disclosed the Unsplash-served blog images in the Privacy Policy.
 
-**Remaining:** The repository provides post dates but no independent publication records, so the dates remain unverified and unchanged pending confirmation. Verify the dates against the actual publishing history; submit/confirm the sitemap and Search Console property in production. Review the SEO metadata and social cards against the live deployment. Include the remaining manual steps in the final checklist.
+**Remaining:** The user confirmed the current blog post dates; they remain unchanged. Submit/confirm the sitemap and Search Console property in production. Review the SEO metadata and social cards against the live deployment. Include the remaining manual steps in the final checklist.
 
 ## Phase 5 — Performance, accessibility, and quality
 
@@ -51,3 +51,7 @@
 **Completed:** Replaced the remaining `@screen sm` rule with a standard 640px media query; assigned distinct icons to Redact PDF, Translate PDF, and HTML to PDF; expanded the Product footer column to ten tool links and removed its duplicate bottom-row links; ignored the local `.tmp-test/` artifacts. No mobile layout redesign was made.
 
 **Verification:** `npm run build` passes without the `@screen` warning, and `git diff --check` passes.
+
+### Task 3 — Blog dates
+
+**Completed:** The user confirmed all dates currently listed in `src/app/blog/posts-data.ts`. No publication dates were changed.
