@@ -7,6 +7,17 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/about",
   },
+  openGraph: {
+    title: "About SmashPDF",
+    description: "Learn why SmashPDF exists and how its free PDF tools are designed to handle documents clearly.",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "SmashPDF free online PDF tools" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "About SmashPDF",
+    description: "Learn why SmashPDF exists and how its free PDF tools are designed to handle documents clearly.",
+    images: ["/og-image.png"],
+  },
 };
 
 export default function AboutPage() {

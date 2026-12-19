@@ -1,4 +1,7 @@
 import ImageUpload from "@/components/upload/ImageUpload";
+import { getToolMetadata } from "@/lib/seo";
+
+export const metadata = getToolMetadata("/image-to-pdf");
 
 export default function ImageToPdfPage() {
   return (

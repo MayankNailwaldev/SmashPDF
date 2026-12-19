@@ -1,14 +1,7 @@
-import type { Metadata } from "next";
 import UnlockPdfClient from "./UnlockPdfClient";
+import { getToolMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Unlock PDF",
-  description: "Remove password protection from a PDF using a secure server-side API.",
-  openGraph: {
-    title: "Unlock PDF",
-    description: "Remove password protection from a PDF using a secure server-side API.",
-  },
-};
+export const metadata = getToolMetadata("/unlock-pdf");
 
 export default function UnlockPdfPage() {
   return <UnlockPdfClient />;

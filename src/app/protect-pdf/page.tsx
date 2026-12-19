@@ -1,14 +1,7 @@
-import type { Metadata } from "next";
 import ProtectPdfClient from "./ProtectPdfClient";
+import { getToolMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Protect PDF",
-  description: "Encrypt a PDF with a password using a secure server-side API.",
-  openGraph: {
-    title: "Protect PDF",
-    description: "Encrypt a PDF with a password using a secure server-side API.",
-  },
-};
+export const metadata = getToolMetadata("/protect-pdf");
 
 export default function ProtectPdfPage() {
   return <ProtectPdfClient />;

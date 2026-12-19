@@ -7,6 +7,17 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/contact",
   },
+  openGraph: {
+    title: "Contact SmashPDF",
+    description: "Send a message to the SmashPDF team or use the contact email for support.",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "SmashPDF free online PDF tools" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Contact SmashPDF",
+    description: "Send a message to the SmashPDF team or use the contact email for support.",
+    images: ["/og-image.png"],
+  },
 };
 
 export default function ContactPage() {

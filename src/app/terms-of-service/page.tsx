@@ -7,6 +7,17 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/terms-of-service",
   },
+  openGraph: {
+    title: "Terms of Service | SmashPDF",
+    description: "Review the SmashPDF terms of service and guidelines for using the free PDF tools.",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "SmashPDF free online PDF tools" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Terms of Service | SmashPDF",
+    description: "Review the SmashPDF terms of service and guidelines for using the free PDF tools.",
+    images: ["/og-image.png"],
+  },
 };
 
 export default function TermsOfServicePage() {

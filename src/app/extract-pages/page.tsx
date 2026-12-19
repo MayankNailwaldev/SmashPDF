@@ -1,14 +1,7 @@
-import type { Metadata } from "next";
 import ExtractPagesClient from "./ExtractPagesClient";
+import { getToolMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Extract Pages from PDF",
-  description: "Select and extract pages from a PDF file directly in your browser.",
-  openGraph: {
-    title: "Extract PDF Pages",
-    description: "Select and extract pages from a PDF file directly in your browser.",
-  },
-};
+export const metadata = getToolMetadata("/extract-pages");
 
 export default function ExtractPagesPage() {
   return <ExtractPagesClient />;

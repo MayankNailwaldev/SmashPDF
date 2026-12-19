@@ -44,10 +44,10 @@ const details: Record<string, ToolSeoDetails> = {
     intro: "Image to PDF combines photographs, screenshots, and scanned pictures into one portable document. Every selected image becomes a separate page, fitted proportionally on an A4 sheet.",
     workflow: "This browser-based converter reads supported image files locally and builds the PDF on your device. It accepts JPEG, PNG, and WebP images, then provides a single downloadable document.",
     steps: ["Add one or more JPEG, PNG, or WebP images using the drop area or file picker.", "Review the image list, remove mistakes, and confirm the order before conversion.", "Create the PDF, inspect the result, and download it with a clear filename."],
-    tips: "Put images in the order you want them to appear before converting. Use PNG for diagrams and screenshots with crisp text; JPEG is usually smaller for photographs. Very large photos are scaled down for reliable browser processing, so keep the original image if you need full-resolution editing later.",
-    limits: "Each image can be up to 25 MB and the combined image size is limited to 100 MB. The output uses A4 pages and does not preserve transparency or editable layers; image content is placed as a page image.",
-    output: "The result is one PDF page per source image, centered and scaled to fit. The image pixels remain visible, but they are not converted into searchable text.",
-    privacy: "Images are converted in the browser and are not uploaded to SmashPDF. Browser memory and available device resources limit how many large images can be handled at once.",
+    tips: "Arrange images before converting. Use PNG for diagrams or screenshots and JPEG for photos. Large originals may be scaled down for browser reliability; keep your originals for full-resolution editing later.",
+    limits: "Up to 25 MB per image and 100 MB combined. Output uses A4 pages; transparency and editable layers are not preserved.",
+    output: "Each source image is placed proportionally on an A4 PDF page; image text is not searchable.",
+    privacy: "Images are converted locally and never uploaded. Large batches depend on available browser memory.",
     related: ["/pdf-to-image", "/merge-pdf", "/compress-pdf"],
   },
   "/merge-pdf": {
@@ -297,13 +297,13 @@ export function getToolMetadata(path: string): Metadata {
       title,
       description,
       type: "website",
-      images: [{ url: "/logo.svg", width: 512, height: 512, alt: "SmashPDF logo" }],
+      images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "SmashPDF free online PDF tools" }],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: ["/logo.svg"],
+      images: ["/og-image.png"],
     },
   };
 }

@@ -5,6 +5,17 @@ export const metadata: Metadata = {
   title: "Blog",
   description: "Articles and updates about SmashPDF, PDF tips, and conversion guides.",
   alternates: { canonical: "/blog" },
+  openGraph: {
+    title: "SmashPDF Blog",
+    description: "Practical guides and updates for everyday PDF workflows.",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "SmashPDF free online PDF tools" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "SmashPDF Blog",
+    description: "Practical guides and updates for everyday PDF workflows.",
+    images: ["/og-image.png"],
+  },
 };
 
 // Posts list - kept in a shared module so RSS and blog index can reuse it
@@ -36,14 +47,13 @@ export default function BlogPage() {
                       {post.category}
                     </span>
                     <span>{post.readTime}</span>
-                    <time>{post.date}</time>
+                    <time dateTime={post.date}>{post.date}</time>
                   </div>
                   <h2 className="mt-4 text-2xl font-semibold text-slate-900 dark:text-white">
                     <Link href={`/blog/${post.slug}`}>{post.title}</Link>
                   </h2>
                   <p className="mt-3 text-slate-600 dark:text-slate-300">{post.excerpt}</p>
                   <div className="mt-5 flex items-center justify-between">
-                    <p className="text-sm text-slate-500 dark:text-slate-400">Practical insight for everyday PDF work</p>
                     <Link href={`/blog/${post.slug}`} className="btn-primary">Read article</Link>
                   </div>
                 </div>

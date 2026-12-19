@@ -6,7 +6,7 @@ const posts = [
     date: "2026-08-01",
     category: "How-to",
     readTime: "5 min read",
-    image: "/images/blog-merge.svg",
+    image: "/images/blog-merge.png",
     imageAlt: "Illustration of multiple PDF documents being combined",
     content: `
       <h2>Combine PDFs quickly and confidently</h2>
@@ -29,7 +29,7 @@ const posts = [
     date: "2026-08-01",
     category: "How-to",
     readTime: "6 min read",
-    image: "/images/blog-compress.svg",
+    image: "/images/blog-compress.png",
     imageAlt: "Illustration comparing PDF file sizes before and after compression",
     content: `
       <h2>Compress PDFs without sacrificing readability</h2>
@@ -52,7 +52,7 @@ const posts = [
     date: "2026-08-01",
     category: "Reviews",
     readTime: "7 min read",
-    image: "/images/blog-editor.svg",
+    image: "/images/blog-editor.png",
     imageAlt: "Illustration of common PDF editing controls",
     content: `
       <h2>Choosing the best PDF editor for 2026</h2>
@@ -75,7 +75,7 @@ const posts = [
     date: "2026-08-01",
     category: "Guide",
     readTime: "5 min read",
-    image: "/images/blog-jpg-vs-png.svg",
+    image: "/images/blog-jpg-vs-png.png",
     imageAlt: "Illustration comparing JPG and PNG image formats",
     content: `
       <h2>JPG vs PNG: which image format belongs in your PDF?</h2>
@@ -100,7 +100,7 @@ const posts = [
     date: "2026-08-01",
     category: "How-to",
     readTime: "6 min read",
-    image: "/images/blog-convert-word.svg",
+    image: "/images/blog-convert-word.png",
     imageAlt: "Illustration of PDF text converted into a Word document",
     content: `
       <h2>Convert PDF to Word without paying for expensive software</h2>
@@ -122,7 +122,7 @@ const posts = [
     date: "2026-08-01",
     category: "Tips",
     readTime: "6 min read",
-    image: "/images/blog-email-size.svg",
+    image: "/images/blog-email-size.png",
     imageAlt: "Illustration of a compact PDF attached to an email",
     content: `
       <h2>Make PDFs email-ready without breaking them</h2>
@@ -144,7 +144,7 @@ const posts = [
     date: "2026-07-30",
     category: "Product",
     readTime: "6 min read",
-    image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1400&q=80",
+    image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?fit=crop&w=1200&h=630&q=80&fm=jpg",
     imageAlt: "A modern workspace with a laptop and PDF files on a desk",
     content: `
       <h2>Built for fast, private document work</h2>
@@ -165,7 +165,7 @@ const posts = [
     date: "2026-07-28",
     category: "Tips",
     readTime: "5 min read",
-    image: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=80",
+    image: "https://images.unsplash.com/photo-1518770660439-4636190af475?fit=crop&w=1200&h=630&q=80&fm=jpg",
     imageAlt: "A laptop displaying a technical dashboard with file optimization concepts",
     content: `
       <h2>Make PDFs lighter for email, dashboards, and websites</h2>
@@ -186,7 +186,7 @@ const posts = [
     date: "2026-07-25",
     category: "Workflows",
     readTime: "7 min read",
-    image: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1400&q=80",
+    image: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?fit=crop&w=1200&h=630&q=80&fm=jpg",
     imageAlt: "Spreadsheet data and a laptop showing table extraction work",
     content: `
       <h2>Why table extraction is both useful and imperfect</h2>
@@ -207,7 +207,7 @@ const posts = [
     date: "2026-07-20",
     category: "Privacy",
     readTime: "5 min read",
-    image: "https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1400&q=80",
+    image: "https://images.unsplash.com/photo-1517048676732-d65bc937f952?fit=crop&w=1200&h=630&q=80&fm=jpg",
     imageAlt: "A team reviewing data on a laptop in a secure office setting",
     content: `
       <h2>Local processing lowers your exposure</h2>
@@ -228,7 +228,7 @@ const posts = [
     date: "2026-07-18",
     category: "Workflows",
     readTime: "6 min read",
-    image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1400&q=80",
+    image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?fit=crop&w=1200&h=630&q=80&fm=jpg",
     imageAlt: "A team collaborating around a laptop during a planning session",
     content: `
       <h2>Create a repeatable flow that fits your team</h2>
@@ -249,7 +249,7 @@ const posts = [
     date: "2026-07-15",
     category: "Best practices",
     readTime: "4 min read",
-    image: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1400&q=80",
+    image: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?fit=crop&w=1200&h=630&q=80&fm=jpg",
     imageAlt: "A clean desk with a laptop, notebook, and document workflow materials",
     content: `
       <h2>Metadata affects credibility</h2>

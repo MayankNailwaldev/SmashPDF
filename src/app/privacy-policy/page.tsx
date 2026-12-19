@@ -7,6 +7,17 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/privacy-policy",
   },
+  openGraph: {
+    title: "Privacy Policy | SmashPDF",
+    description: "Read how SmashPDF handles files, retention, cookies, analytics, and third-party services.",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "SmashPDF free online PDF tools" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Privacy Policy | SmashPDF",
+    description: "Read how SmashPDF handles files, retention, cookies, analytics, and third-party services.",
+    images: ["/og-image.png"],
+  },
 };
 
 export default function PrivacyPolicyPage() {
@@ -43,6 +54,9 @@ export default function PrivacyPolicyPage() {
           <h2 className="text-2xl font-semibold text-slate-900 dark:text-white">Hosting, analytics, advertising, and cookies</h2>
           <p className="mt-4 text-slate-600 dark:text-slate-300">
             The site uses Google Analytics and Vercel Analytics for traffic and usage measurement. These services receive page-view and usage information, not document contents. Google AdSense scripts may display advertising and use cookies or similar technologies for ad delivery and measurement. The hosting provider processes site requests and may keep operational logs. These providers have their own privacy policies and retention practices.
+          </p>
+          <p className="mt-4 text-slate-600 dark:text-slate-300">
+            Some blog illustrations are served by Unsplash. Visiting a page that uses one of those images sends a standard image request, including your IP address and browser information, to Unsplash.
           </p>
           <p className="mt-4 text-slate-600 dark:text-slate-300">
             Analytics and advertising may use cookies or similar browser technologies according to their respective settings. Theme preferences may be stored in browser local storage. Browser-based file operations use memory while processing; closing the page releases the page&apos;s in-memory working data. Advertising cookies may be controlled through your browser or the ad provider&apos;s settings.

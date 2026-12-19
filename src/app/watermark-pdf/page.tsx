@@ -1,14 +1,7 @@
-import type { Metadata } from "next";
 import WatermarkPdfClient from "./WatermarkPdfClient";
+import { getToolMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Page Numbers & Watermark",
-  description: "Add page numbers and a watermark to your PDF with live preview and instant download.",
-  openGraph: {
-    title: "Page Numbers & Watermark",
-    description: "Add page numbers and a watermark to your PDF with live preview and instant download.",
-  },
-};
+export const metadata = getToolMetadata("/watermark-pdf");
 
 export default function WatermarkPdfPage() {
   return <WatermarkPdfClient />;

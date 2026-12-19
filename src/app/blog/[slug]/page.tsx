@@ -1,50 +1,121 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import Link from "next/link";
+import posts from "../posts-data";
+import { tools } from "@/data/tools";
 
 export const dynamic = "force-static";
 
-import posts from "../posts-data";
-
 type Params = { params: Promise<{ slug: string }> };
+
+const relatedToolSlugs: Record<string, string[]> = {
+  "how-to-merge-pdfs": ["/merge-pdf", "/reorder-pages", "/split-pdf"],
+  "how-to-compress-pdf-without-losing-quality": ["/compress-pdf", "/pdf-to-image", "/ocr-pdf"],
+  "best-pdf-editor-2026": ["/merge-pdf", "/delete-pages", "/rotate-pdf"],
+  "jpg-vs-png": ["/image-to-pdf", "/pdf-to-image", "/compress-pdf"],
+  "convert-pdf-to-word-free": ["/pdf-to-word", "/ocr-pdf", "/word-to-pdf"],
+  "reduce-pdf-size-for-email": ["/compress-pdf", "/split-pdf", "/pdf-to-image"],
+  "introducing-smashpdf": ["/merge-pdf", "/compress-pdf", "/redact-pdf"],
+  "optimizing-pdfs-for-web": ["/compress-pdf", "/pdf-to-image", "/ocr-pdf"],
+  "extracting-tables-to-excel": ["/pdf-to-excel", "/ocr-pdf", "/pdf-to-word"],
+  "privacy-in-browser-processing": ["/merge-pdf", "/redact-pdf", "/ocr-pdf"],
+  "building-a-pdf-workflow": ["/merge-pdf", "/split-pdf", "/reorder-pages"],
+  "clean-pdf-metadata": ["/protect-pdf", "/redact-pdf", "/compress-pdf"],
+};
+
+const getPostTitle = (title: string) => {
+  const shortened = title.length > 44 ? `${title.slice(0, 43).trimEnd()}…` : title;
+  return `${shortened} | SmashPDF`;
+};
+
+const safeJsonLd = (value: unknown) => JSON.stringify(value).replace(/</g, "\\u003c");
 
 export async function generateStaticParams() {
   return posts.map((post) => ({ slug: post.slug }));
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
-  const p = await params;
-  const post = posts.find((entry) => entry.slug === p.slug);
+  const { slug } = await params;
+  const post = posts.find((entry) => entry.slug === slug);
   if (!post) return { title: "Post not found" };
+
+  const title = getPostTitle(post.title);
   return {
-title: post.title,
-description: post.content.replace(/<[^>]+>/g, "").slice(0, 160),
-alternates: { canonical: `/blog/${p.slug}` },
+    title: { absolute: title },
+    description: post.excerpt.slice(0, 159),
+    alternates: { canonical: `/blog/${slug}` },
+    openGraph: {
+      type: "article",
+      title,
+      description: post.excerpt.slice(0, 159),
+      publishedTime: post.date,
+      images: [{ url: post.image, width: 1200, height: 630, alt: post.imageAlt }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: post.excerpt.slice(0, 159),
+      images: [post.image],
+    },
   };
 }
 
 export default async function PostPage({ params }: Params) {
-  const p = await params;
-  const post = posts.find((entry) => entry.slug === p.slug);
-  if (!post) return notFound();
+  const { slug } = await params;
+  const post = posts.find((entry) => entry.slug === slug);
+  if (!post) notFound();
+
+  const relatedTools = (relatedToolSlugs[post.slug] ?? [])
+    .map((toolSlug) => tools.find((tool) => tool.slug === toolSlug))
+    .filter((tool) => tool !== undefined);
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: post.title,
+    description: post.excerpt,
+    image: post.image,
+    datePublished: post.date,
+    author: { "@type": "Organization", name: "SmashPDF" },
+    publisher: {
+      "@type": "Organization",
+      name: "SmashPDF",
+      logo: { "@type": "ImageObject", url: "https://smashpdf.online/logo.svg" },
+    },
+    mainEntityOfPage: `https://smashpdf.online/blog/${post.slug}`,
+  };
 
   return (
-<main className="min-h-screen bg-slate-50 px-6 py-24 dark:bg-slate-950">
-  <div className="mx-auto max-w-3xl">
-    <article className="card overflow-hidden">
-      <img src={post.image} alt={post.imageAlt} className="h-72 w-full object-cover" />
-      <div className="p-6 md:p-8">
-        <div className="flex flex-wrap items-center gap-3 text-sm text-slate-500 dark:text-slate-400">
-          <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-blue-700 dark:bg-blue-950/60 dark:text-blue-300">
-            {post.category}
-          </span>
-          <span>{post.readTime}</span>
-          <time>{post.date}</time>
-        </div>
-        <h1 className="mt-4 text-3xl font-bold text-slate-900 dark:text-white">{post.title}</h1>
-        <div className="mt-6 prose max-w-none dark:prose-invert" dangerouslySetInnerHTML={{ __html: post.content }} />
+    <main className="min-h-screen bg-slate-50 px-6 py-24 dark:bg-slate-950">
+      <div className="mx-auto max-w-3xl">
+        <article className="card overflow-hidden">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={post.image} alt={post.imageAlt} className="h-72 w-full object-cover" />
+          <div className="p-6 md:p-8">
+            <div className="flex flex-wrap items-center gap-3 text-sm text-slate-500 dark:text-slate-400">
+              <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-blue-700 dark:bg-blue-950/60 dark:text-blue-300">
+                {post.category}
+              </span>
+              <span>{post.readTime}</span>
+              <time dateTime={post.date}>{post.date}</time>
+            </div>
+            <h1 className="mt-4 text-3xl font-bold text-slate-900 dark:text-white">{post.title}</h1>
+            <p className="mt-3 text-slate-600 dark:text-slate-300">{post.excerpt}</p>
+            <div className="mt-6 prose max-w-none dark:prose-invert" dangerouslySetInnerHTML={{ __html: post.content }} />
+
+            {relatedTools.length > 0 && (
+              <section className="mt-10 border-t border-slate-200 pt-6 dark:border-slate-700" aria-labelledby="related-tools-heading">
+                <h2 id="related-tools-heading" className="text-xl font-semibold text-slate-900 dark:text-white">Related tools</h2>
+                <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
+                  {relatedTools.map((tool) => (
+                    <li key={tool.slug}><Link className="text-blue-700 underline dark:text-blue-300" href={tool.slug}>{tool.title}</Link></li>
+                  ))}
+                </ul>
+              </section>
+            )}
+          </div>
+        </article>
       </div>
-    </article>
-  </div>
-</main>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(articleSchema) }} />
+    </main>
   );
 }

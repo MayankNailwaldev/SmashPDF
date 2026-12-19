@@ -44,10 +44,10 @@ export const metadata: Metadata = {
     url: "https://smashpdf.online",
     images: [
       {
-      url: "/logo.svg",
-      width: 512,
-      height: 512,
-      alt: "SmashPDF logo",
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "SmashPDF free online PDF tools",
       },
     ],
   },
