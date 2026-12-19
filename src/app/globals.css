@@ -59,7 +59,7 @@ img {
 }
 
 /* On small screens we'll use full-width; on sm and above restore inline auto width */
-@screen sm {
+@media (min-width: 640px) {
   .btn-primary {
     @apply inline-flex w-auto px-6 py-2;
   }

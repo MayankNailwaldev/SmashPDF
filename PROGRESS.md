@@ -28,9 +28,8 @@
 
 ## Validation notes
 
-- Production build and TypeScript checks pass.
+- Production build and TypeScript checks pass; the previous Tailwind `@screen` warning is cleared by Task 2.
 - Targeted ESLint on the Phase 4 files reports no errors; it retains warnings for the blog index `<img>` and the existing Google Tag Manager script.
-- Build retains the existing Tailwind CSS `@screen` warning.
 - Rendered SEO audit passes for all 24 tools: titles under 60 characters, descriptions under 160, canonical URLs, PNG Open Graph images, Twitter summary cards, and all required structured data.
 
 ## Decisions recorded
@@ -45,4 +44,10 @@
 
 **Completed:** Replaced server-side Protect/Unlock with AES-256 encryption/decryption in a browser worker using `@cantoo/pdf-lib`; removed the server APIs and dependency check; updated tool copy, FAQs, privacy wording, processing badges, and setup docs. Unlock requires a known password, reports unencrypted input and wrong passwords, and rebuilds an unlocked copy from its pages. Some interactive/document-level features may not carry over.
 
-**Verification:** Sample-PDF checks passed for AES-256 protection, user and owner passwords, wrong-password rejection, correct-password unlock, plain-PDF detection, and page preservation. `npm run build` passes. It still reports the existing `@screen` CSS warning scheduled for Task 2.
+**Verification:** Sample-PDF checks passed for AES-256 protection, user and owner passwords, wrong-password rejection, correct-password unlock, plain-PDF detection, and page preservation. `npm run build` passes.
+
+### Task 2 — Small fixes
+
+**Completed:** Replaced the remaining `@screen sm` rule with a standard 640px media query; assigned distinct icons to Redact PDF, Translate PDF, and HTML to PDF; expanded the Product footer column to ten tool links and removed its duplicate bottom-row links; ignored the local `.tmp-test/` artifacts. No mobile layout redesign was made.
+
+**Verification:** `npm run build` passes without the `@screen` warning, and `git diff --check` passes.

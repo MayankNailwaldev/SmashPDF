@@ -23,10 +23,16 @@ export default function Footer() {
           <div>
             <h4 className="text-sm font-semibold">Product</h4>
             <ul className="mt-4 space-y-3 text-sm text-slate-300">
-              <li><Link href="/">Home</Link></li>
               <li><Link href="/image-to-pdf">Image to PDF</Link></li>
               <li><Link href="/merge-pdf">Merge PDF</Link></li>
               <li><Link href="/split-pdf">Split PDF</Link></li>
+              <li><Link href="/compress-pdf">Compress PDF</Link></li>
+              <li><Link href="/pdf-to-image">PDF to Image</Link></li>
+              <li><Link href="/pdf-to-word">PDF to Word</Link></li>
+              <li><Link href="/sign-pdf">Sign PDF</Link></li>
+              <li><Link href="/rotate-pdf">Rotate PDF</Link></li>
+              <li><Link href="/protect-pdf">Protect PDF</Link></li>
+              <li><Link href="/unlock-pdf">Unlock PDF</Link></li>
             </ul>
           </div>
 
@@ -51,10 +57,6 @@ export default function Footer() {
         <div className="mt-10 border-t border-slate-800 pt-6 text-sm text-slate-400">
           <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
             <div>© {new Date().getFullYear()} SmashPDF. All rights reserved.</div>
-            <div className="flex items-center gap-4">
-              <Link href="/contact" className="text-slate-400 hover:text-white">Contact</Link>
-              <Link href="/blog" className="text-slate-400 hover:text-white">Blog</Link>
-            </div>
           </div>
         </div>
       </div>

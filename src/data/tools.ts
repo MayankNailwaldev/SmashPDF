@@ -108,7 +108,7 @@ export const tools = [
     id: 17,
     title: "Translate PDF",
     description: "Extract text from a PDF and translate it to another language.",
-    icon: "🌐",
+    icon: "🗣️",
     slug: "/translate-pdf",
   },
   {
@@ -150,7 +150,7 @@ export const tools = [
     id: 23,
     title: "Redact PDF",
     description: "Permanently cover sensitive page content.",
-    icon: "⬛",
+    icon: "🖍️",
     slug: "/redact-pdf",
   },
   {
@@ -164,7 +164,7 @@ export const tools = [
     id: 25,
     title: "HTML to PDF",
     description: "Render HTML content as a downloadable PDF.",
-    icon: "🌐",
+    icon: "🖥️",
     slug: "/html-to-pdf",
   },
 ];
