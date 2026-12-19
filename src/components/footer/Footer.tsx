@@ -2,35 +2,59 @@ import Link from "next/link";
 
 export default function Footer() {
   return (
-    <footer className="mt-20 border-t border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-950">
-      <div className="mx-auto max-w-7xl px-6 py-10">
-        <div className="flex flex-col items-center gap-4 md:flex-row md:justify-between">
+    <footer className="bg-slate-900 text-slate-100">
+      <div className="mx-auto max-w-7xl px-6 py-12 lg:py-16">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div>
-            <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">Fast, private PDF tools for everyone.</p>
+            <div className="flex items-center gap-3">
+              <img src="/logo.svg" alt="SmashPDF logo" className="h-10 w-10 rounded-full object-contain" />
+              <div>
+                <div className="text-lg font-semibold">SmashPDF</div>
+                <div className="text-sm text-slate-300">Fast, private PDF tools in your browser</div>
+              </div>
+            </div>
+
+            <p className="mt-4 text-sm text-slate-300">
+              Each tool clearly labels whether your file stays in your browser or is uploaded for server processing. Server uploads are temporary and automatically cleaned up.
+            </p>
+            <p className="mt-3 text-sm text-slate-300">Free forever; advertising helps fund hosting and development.</p>
           </div>
 
-          <div className="flex flex-wrap gap-6">
-            <Link href="/contact" className="text-sm text-slate-700 hover:text-blue-600 dark:text-slate-300 dark:hover:text-blue-400">
-              Contact
-            </Link>
-            <Link href="/privacy-policy" className="text-sm text-slate-700 hover:text-blue-600 dark:text-slate-300 dark:hover:text-blue-400">
-              Privacy Policy
-            </Link>
-            <Link href="/terms-of-service" className="text-sm text-slate-700 hover:text-blue-600 dark:text-slate-300 dark:hover:text-blue-400">
-              Terms of Service
-            </Link>
+          <div>
+            <h4 className="text-sm font-semibold">Product</h4>
+            <ul className="mt-4 space-y-3 text-sm text-slate-300">
+              <li><Link href="/">Home</Link></li>
+              <li><Link href="/image-to-pdf">Image to PDF</Link></li>
+              <li><Link href="/merge-pdf">Merge PDF</Link></li>
+              <li><Link href="/split-pdf">Split PDF</Link></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="text-sm font-semibold">Resources</h4>
+            <ul className="mt-4 space-y-3 text-sm text-slate-300">
+              <li><Link href="/blog">Blog</Link></li>
+              <li><Link href="/faq">FAQ</Link></li>
+              <li><Link href="/about">About</Link></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="text-sm font-semibold">Legal</h4>
+            <ul className="mt-4 space-y-3 text-sm text-slate-300">
+              <li><Link href="/privacy-policy">Privacy policy</Link></li>
+              <li><Link href="/terms">Terms &amp; conditions</Link></li>
+            </ul>
           </div>
         </div>
 
-        <div className="mt-6 flex flex-col items-center gap-2 text-center text-sm text-slate-500 dark:text-slate-400 sm:flex-row sm:justify-between">
-          <p>© {new Date().getFullYear()} SmashPDF. All rights reserved.</p>
-          <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-4">
-            <a href="/contact" className="text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300">
-              Contact support
-            </a>
-            <a href="mailto:mayanknailwal6@gmail.com" className="text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300">
-              Email us
-            </a>
+        <div className="mt-10 border-t border-slate-800 pt-6 text-sm text-slate-400">
+          <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+            <div>© {new Date().getFullYear()} SmashPDF. All rights reserved.</div>
+            <div className="flex items-center gap-4">
+              <Link href="/contact" className="text-slate-400 hover:text-white">Contact</Link>
+              <Link href="/blog" className="text-slate-400 hover:text-white">Blog</Link>
+            </div>
           </div>
         </div>
       </div>

@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
-import { Analytics } from "@vercel/analytics/next";
-
 import Footer from "@/components/footer/Footer";
+import ProcessingBadge from "@/components/tools/ProcessingBadge";
+import ToolSeoContent from "@/components/seo/ToolSeoContent";
+import { Analytics } from "@vercel/analytics/next";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -25,18 +26,7 @@ export const metadata: Metadata = {
   },
 
   description:
-    "Convert, merge, split, compress and sign PDFs online with fast browser tools that keep your files private.",
-
-  keywords: [
-    "PDF",
-    "PDF Tools",
-    "Merge PDF",
-    "Split PDF",
-    "Compress PDF",
-    "Image to PDF",
-    "PDF Sign",
-    "OCR",
-  ],
+    "Free PDF tools with clear file-handling labels. Most process documents in your browser; server tools explain their upload and cleanup practices.",
 
   authors: [{ name: "SmashPDF" }],
 
@@ -48,16 +38,16 @@ export const metadata: Metadata = {
 
   openGraph: {
     title: "SmashPDF",
-    description: "Browser-based PDF tools for secure, instant PDF editing and conversion.",
+    description: "PDF tools with clear labels showing whether files stay in your browser or are uploaded for processing.",
     siteName: "SmashPDF",
     type: "website",
     url: "https://smashpdf.online",
     images: [
       {
-        url: "/favicon.ico",
-        width: 512,
-        height: 512,
-        alt: "SmashPDF logo",
+      url: "/logo.svg",
+      width: 512,
+      height: 512,
+      alt: "SmashPDF logo",
       },
     ],
   },
@@ -65,7 +55,8 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "SmashPDF",
-    description: "Fast, private PDF tools in your browser.",
+    description: "Free PDF tools with clear file-handling information.",
+    images: ["/og-image.png"],
   },
 
   alternates: {
@@ -73,7 +64,8 @@ export const metadata: Metadata = {
   },
 
   icons: {
-    icon: "/favicon.ico",
+    icon: "/logo.svg",
+    apple: "/logo.svg",
   },
 };
 
@@ -87,9 +79,37 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
+      <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2001698435954114"
+          crossOrigin="anonymous"
+        ></script>
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-N04QTBQ25S"></script>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', 'G-N04QTBQ25S');
+            `,
+          }}
+        ></script>
+      </head>
       <body className="min-h-full flex min-h-screen flex-col">
+        <noscript>
+          <div className="bg-amber-100 px-4 py-3 text-center text-sm text-amber-950">
+            SmashPDF tools require JavaScript. Enable it to process files in your browser and use interactive features.
+          </div>
+        </noscript>
         <Navbar />
-        <main className="flex-1">{children}</main>
+        <ProcessingBadge />
+        <main className="flex-1">
+          {children}
+          <ToolSeoContent />
+        </main>
         <Footer />
         <Analytics />
       </body>

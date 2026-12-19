@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Compress PDF</title>
+  <desc id="desc">A stylized illustration of a compressed document with arrows</desc>
+  <rect width="1200" height="800" rx="40" fill="#0f172a" />
+  <rect x="220" y="140" width="760" height="520" rx="40" fill="#0ea5e9" />
+  <path d="M320 320h560v-40H320zM320 400h560v-40H320zM320 480h380v-40H320z" fill="#cffafe" opacity="0.9" />
+  <path d="M360 620h480" stroke="#ffffff" stroke-width="32" stroke-linecap="round" />
+  <path d="M420 560l-40 40 40 40M780 560l40 40-40 40" fill="none" stroke="#ffffff" stroke-width="30" stroke-linecap="round" />
+</svg>

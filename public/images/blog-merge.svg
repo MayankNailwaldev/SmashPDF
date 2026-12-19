@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Merge PDFs</title>
+  <desc id="desc">A stylized illustration of document pages merging together</desc>
+  <rect width="1200" height="800" rx="40" fill="#1e3a8a" />
+  <rect x="140" y="160" width="360" height="480" rx="36" fill="#2563eb" opacity="0.95" />
+  <rect x="320" y="100" width="360" height="480" rx="36" fill="#3b82f6" opacity="0.95" />
+  <rect x="500" y="40" width="360" height="480" rx="36" fill="#60a5fa" opacity="0.95" />
+  <path d="M640 560h320a32 32 0 0 1 32 32v48a32 32 0 0 1-32 32H640a32 32 0 0 1-32-32v-48a32 32 0 0 1 32-32z" fill="#c7d2fe" />
+  <path d="M700 556l116 96 116-96" fill="none" stroke="#1e40af" stroke-width="32" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

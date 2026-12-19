@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PUBLIC_CONTACT_EMAIL } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: "Terms of Service",
@@ -15,26 +16,40 @@ export default function TermsOfServicePage() {
         <p className="text-sm font-semibold uppercase tracking-[0.25em] text-blue-600">Terms of Service</p>
         <h1 className="mt-4 text-4xl font-bold text-slate-900 dark:text-white">Terms of service for SmashPDF</h1>
         <p className="mt-4 text-lg text-slate-600 dark:text-slate-300">
-          These terms govern your use of SmashPDF. By accessing or using the website, you agree to these terms.
+          Last updated: December 19, 2026. By using SmashPDF, you agree to these terms and the file-handling practices in our Privacy Policy.
         </p>
 
         <section className="mt-10">
           <h2 className="text-2xl font-semibold text-slate-900 dark:text-white">Use of the website</h2>
           <p className="mt-4 text-slate-600 dark:text-slate-300">
-            SmashPDF provides free online tools to convert, merge, split, compress, and sign PDF files. Your use of the website must comply with all applicable laws and these terms.
+            SmashPDF provides free tools to convert and edit documents. Some tools process files in your browser; others upload files to SmashPDF for server-side processing. The processing badge and Privacy Policy explain which applies to each tool.
           </p>
           <p className="mt-4 text-slate-600 dark:text-slate-300">
-            You agree not to use SmashPDF for unlawful or harmful activities, including distributing malware or infringing intellectual property rights.
+            You agree not to use SmashPDF for unlawful or harmful activities, including distributing malware, sending spam, or infringing intellectual property rights.
           </p>
         </section>
 
         <section className="mt-10">
-          <h2 className="text-2xl font-semibold text-slate-900 dark:text-white">Content and liability</h2>
+          <h2 className="text-2xl font-semibold text-slate-900 dark:text-white">File handling and privacy</h2>
           <p className="mt-4 text-slate-600 dark:text-slate-300">
-            The content on SmashPDF is provided "as is" without warranties of any kind. We strive to keep the site available and accurate, but we do not guarantee uninterrupted access or error-free operation.
+            Server-side tools upload files temporarily and remove them when processing finishes; a cleanup job checks for stale workspaces every five minutes and removes those older than 15 minutes. Server uploads are limited to 50 MB. Translate PDF requires consent before the PDF is uploaded to SmashPDF and may send extracted text to Google Translate or its MyMemory fallback. Third-party providers have their own terms and retention policies. You are responsible for keeping your own copies and for having the right to process your files.
+          </p>
+        </section>
+
+        <section className="mt-10">
+          <h2 className="text-2xl font-semibold text-slate-900 dark:text-white">Free access and advertising</h2>
+          <p className="mt-4 text-slate-600 dark:text-slate-300">
+            Core tools are free to use and the service is supported by advertising. Ad providers may use cookies or similar technologies as described in the Privacy Policy.
+          </p>
+        </section>
+
+        <section className="mt-10">
+          <h2 className="text-2xl font-semibold text-slate-900 dark:text-white">Disclaimers and liability</h2>
+          <p className="mt-4 text-slate-600 dark:text-slate-300">
+            The content on SmashPDF is provided &quot;as is&quot; without warranties of any kind. We strive to keep the site available and accurate, but we do not guarantee uninterrupted access or error-free operation.
           </p>
           <p className="mt-4 text-slate-600 dark:text-slate-300">
-            SmashPDF is not responsible for any damage or loss that may result from using the site or any files uploaded to the service.
+            SmashPDF is not responsible for any damage, loss, or costs that may result from using the site, including any consequences from files uploaded or downloaded through the service.
           </p>
         </section>
 
@@ -46,7 +61,7 @@ export default function TermsOfServicePage() {
         </section>
 
         <section className="mt-10">
-          <h2 className="text-2xl font-semibold text-slate-900 dark:text-white">Modifications</h2>
+          <h2 className="text-2xl font-semibold text-slate-900 dark:text-white">Modifications and termination</h2>
           <p className="mt-4 text-slate-600 dark:text-slate-300">
             We may change or discontinue features, services, or the website at any time without notice. We may also update these terms periodically. Continued use of the site after any changes means you accept the updated terms.
           </p>
@@ -63,8 +78,8 @@ export default function TermsOfServicePage() {
           <h2 className="text-2xl font-semibold text-slate-900 dark:text-white">Contact</h2>
           <p className="mt-4 text-slate-600 dark:text-slate-300">
             For questions about these terms, contact us at{' '}
-            <a href="mailto:mayanknailwal6@gmail.com" className="text-blue-600 hover:text-blue-700 dark:text-blue-300 dark:hover:text-blue-200">
-              mayanknailwal6@gmail.com
+            <a href={`mailto:${PUBLIC_CONTACT_EMAIL}`} className="text-blue-600 hover:text-blue-700 dark:text-blue-300 dark:hover:text-blue-200">
+              {PUBLIC_CONTACT_EMAIL}
             </a>.
           </p>
         </section>

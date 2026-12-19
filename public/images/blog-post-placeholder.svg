@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Blog post image</title>
+  <desc id="desc">A stylized blog placeholder image with a document icon and text</desc>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#2563eb" />
+    </linearGradient>
+    <linearGradient id="shape" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#bfdbfe" />
+      <stop offset="100%" stop-color="#93c5fd" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" rx="40" fill="url(#bg)" />
+  <rect x="120" y="120" width="960" height="560" rx="34" fill="rgba(255,255,255,0.12)" />
+  <rect x="184" y="184" width="832" height="432" rx="28" fill="url(#shape)" />
+  <rect x="248" y="248" width="704" height="112" rx="18" fill="#ffffff" opacity="0.85" />
+  <rect x="248" y="392" width="448" height="36" rx="10" fill="#ffffff" opacity="0.85" />
+  <rect x="248" y="452" width="576" height="28" rx="10" fill="#ffffff" opacity="0.75" />
+  <rect x="248" y="496" width="384" height="28" rx="10" fill="#ffffff" opacity="0.75" />
+  <path d="M396 620h408a20 20 0 0 1 20 20v16a20 20 0 0 1-20 20H396a20 20 0 0 1-20-20v-16a20 20 0 0 1 20-20z" fill="#ffffff" opacity="0.4" />
+  <path d="M496 244h208v68H496z" fill="#1e293b" opacity="0.1" />
+  <circle cx="860" cy="500" r="56" fill="#fff" opacity="0.9" />
+  <path d="M838 478h44v54h-44z" fill="#0f172a" transform="rotate(45 860 505)" />
+  <path d="M820 508h80v14a12 12 0 0 1-12 12H832a12 12 0 0 1-12-12v-14z" fill="#0f172a" opacity="0.9" />
+  <text x="120" y="704" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="64" font-weight="700">SmashPDF Blog</text>
+</svg>

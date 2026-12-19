@@ -9,6 +9,14 @@
   --surface-muted: #f8fafc;
   --border: #e2e8f0;
   --text-muted: #475569;
+ /* Design tokens for compact density */
+ --space-0: 4px;
+ --space-1: 6px;
+ --space-2: 8px;
+ --space-3: 12px;
+ --space-4: 16px;
+ --radius-sm: 8px;
+ --accent: #1e90ff; /* keep current blue accent */
 }
 
 html.dark {
@@ -32,4 +40,69 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
   transition: background-color 0.2s ease, color 0.2s ease;
+  overflow-x: hidden;
 }
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* Primary button used across tools (compact) */
+.btn-primary {
+  /* On small screens make the primary button full width for better touch targets */
+  @apply w-full inline-flex items-center gap-2 justify-center rounded-md text-white font-medium shadow-sm px-4 py-3;
+  background-color: var(--accent);
+  /* fallback padding for non-tailwind consumers */
+  padding: 6px 10px; /* compact padding */
+  border-radius: var(--radius-sm);
+}
+
+/* On small screens we'll use full-width; on sm and above restore inline auto width */
+@screen sm {
+  .btn-primary {
+    @apply inline-flex w-auto px-6 py-2;
+  }
+}
+
+.btn-primary:hover { background-color: color-mix(in srgb, var(--accent) 80%, black 20%); }
+.btn-primary:focus { outline: none; box-shadow: 0 0 0 4px rgba(30,144,255,0.12); }
+
+.dark .btn-primary {
+  background-color: color-mix(in srgb, var(--accent) 95%, white 5%);
+}
+
+/* Compact card style used for tool cards and panels */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+}
+
+/* Mobile-friendly touch targets and spacing
+   Ensures buttons and primary links meet minimum recommended touch size (44px) on smaller screens.
+*/
+@media (max-width: 640px) {
+  /* All buttons get larger tap area */
+  button {
+    min-height: 44px;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  /* Primary action buttons are full-width by default (already handled by .btn-primary), but ensure anchor buttons also fill and center */
+  a.btn-primary {
+    display: inline-block; /* preserve flow */
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* Ensure nav small icon buttons have a slightly larger hit area */
+  .nav-icon-btn, .rounded-full[role="button"] {
+    padding: 10px !important;
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+

@@ -20,3 +20,5 @@ export const COLORS = {
 export const MAX_UPLOAD_SIZE = 50 * 1024 * 1024;
 
 export const MAX_IMAGES = 100;
+
+export const PUBLIC_CONTACT_EMAIL = "mayank@smashpdf.online";

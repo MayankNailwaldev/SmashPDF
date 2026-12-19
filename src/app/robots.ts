@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://smashpdf.vercel.app/sitemap.xml",
+    sitemap: "https://smashpdf.online/sitemap.xml",
   };
 }

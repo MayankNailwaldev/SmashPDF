@@ -1,68 +1,40 @@
 import type { MetadataRoute } from "next";
+import { tools } from "@/data/tools";
+import posts from "./blog/posts-data";
+
+const baseUrl = "https://smashpdf.online";
+const staticPages = [
+  { path: "", frequency: "weekly" as const, priority: 1 },
+  { path: "/about", frequency: "monthly" as const, priority: 0.6 },
+  { path: "/faq", frequency: "monthly" as const, priority: 0.6 },
+  { path: "/blog", frequency: "weekly" as const, priority: 0.7 },
+  { path: "/contact", frequency: "monthly" as const, priority: 0.5 },
+  { path: "/privacy-policy", frequency: "yearly" as const, priority: 0.4 },
+  { path: "/terms-of-service", frequency: "yearly" as const, priority: 0.4 },
+];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://smashpdf.online";
-
-  return [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 1,
-    },
-    {
-      url: `${baseUrl}/image-to-pdf`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
+  const lastModified = new Date();
+  const entries: MetadataRoute.Sitemap = [
+    ...staticPages.map(({ path, frequency, priority }) => ({
+      url: `${baseUrl}${path}`,
+      lastModified,
+      changeFrequency: frequency,
+      priority,
+    })),
+    ...tools.map((tool) => ({
+      url: `${baseUrl}${tool.slug}`,
+      lastModified,
+      changeFrequency: "weekly" as const,
       priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/merge-pdf`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/split-pdf`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/compress-pdf`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/pdf-to-image`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/sign-pdf`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/contact`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.6,
-    },
-    {
-      url: `${baseUrl}/privacy-policy`,
-      lastModified: new Date(),
-      changeFrequency: "yearly",
-      priority: 0.4,
-    },
-    {
-      url: `${baseUrl}/terms-of-service`,
-      lastModified: new Date(),
-      changeFrequency: "yearly",
-      priority: 0.4,
-    },
+    })),
+    ...posts.map((post) => ({
+      url: `${baseUrl}/blog/${post.slug}`,
+      lastModified: new Date(post.date),
+      changeFrequency: "yearly" as const,
+      priority: 0.7,
+    })),
   ];
+
+  return entries;
 }
