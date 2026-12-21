@@ -185,6 +185,7 @@ try {
   await protectPasswords[1].type(password);
   await protectPasswords[2].type("owner-password-456");
   await clickButton("Protect PDF");
+  await clickButton("Download protected PDF");
   const protectedPath = await waitForDownload("sample_protected.pdf");
   const protectedBytes = new Uint8Array(await readFile(protectedPath));
   const protectedDocument = await PDFDocument.load(protectedBytes, { ignoreEncryption: true, updateMetadata: false });
