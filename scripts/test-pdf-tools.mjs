@@ -200,7 +200,9 @@ try {
   await clickButton("Unlock PDF");
   await page.waitForFunction(() => document.querySelector('[role="alert"]')?.textContent?.includes("incorrect"), { timeout: 15_000 });
   await unlockPassword.click();
-  await unlockPassword.press("Control+A");
+  await page.keyboard.down("Control");
+  await page.keyboard.press("A");
+  await page.keyboard.up("Control");
   await unlockPassword.type(password);
   await clickButton("Unlock PDF");
   await clickButton("Download unlocked PDF");
