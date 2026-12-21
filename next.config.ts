@@ -12,6 +12,11 @@ const publicStaticAssets = [
 ];
 
 const nextConfig: NextConfig = {
+  images: {
+    formats: ["image/avif", "image/webp"],
+    remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com" }],
+  },
+
   turbopack: {
     root: __dirname,
   },
@@ -32,10 +37,25 @@ const nextConfig: NextConfig = {
       value: "public, max-age=2592000, stale-while-revalidate=604800",
     };
 
-    return publicStaticAssets.map((source) => ({
-      source,
-      headers: [publicAssetCache],
-    }));
+    return [
+      ...publicStaticAssets.map((source) => ({
+        source,
+        headers: [publicAssetCache],
+      })),
+      {
+        source: "/sw.js",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "no-cache, no-store, must-revalidate",
+          },
+          {
+            key: "Service-Worker-Allowed",
+            value: "/",
+          },
+        ],
+      },
+    ];
   },
 };
 

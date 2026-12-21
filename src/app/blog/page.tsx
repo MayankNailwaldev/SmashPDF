@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
+import posts from "./posts-data";
 
 export const metadata: Metadata = {
   title: "Blog",
@@ -18,9 +20,6 @@ export const metadata: Metadata = {
   },
 };
 
-// Posts list - kept in a shared module so RSS and blog index can reuse it
-import posts from "./posts-data";
-
 export default function BlogPage() {
   return (
     <main className="min-h-screen bg-slate-50 px-6 py-24 dark:bg-slate-950">
@@ -35,12 +34,15 @@ export default function BlogPage() {
           {posts.map((post) => (
             <article key={post.slug} className="card overflow-hidden p-0">
               <div className="grid gap-6 grid-cols-1 md:grid-cols-[280px_minmax(0,1fr)]">
-                <img
-                  src={post.image}
-                  alt={post.imageAlt}
-                  className="h-full min-h-[220px] w-full object-cover"
-                  loading="lazy"
-                />
+                <div className="relative min-h-[220px] w-full">
+                  <Image
+                    src={post.image}
+                    alt={post.imageAlt}
+                    fill
+                    sizes="(max-width: 767px) 100vw, 280px"
+                    className="object-cover"
+                  />
+                </div>
                 <div className="p-6">
                   <div className="flex flex-wrap items-center gap-3 text-sm text-slate-500 dark:text-slate-400">
                     <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-blue-700 dark:bg-blue-950/60 dark:text-blue-300">

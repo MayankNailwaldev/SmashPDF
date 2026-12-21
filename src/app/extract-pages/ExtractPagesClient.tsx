@@ -166,7 +166,7 @@ export default function ExtractPagesClient() {
           <p className="text-sm font-semibold uppercase tracking-[0.25em] text-blue-600">Extract Pages</p>
           <h1 className="mt-4 text-4xl font-extrabold text-slate-900 dark:text-white">Extract pages from a PDF</h1>
           <p className="mt-4 text-lg text-slate-600 dark:text-slate-300">
-            Choose pages with clicks or enter ranges like 1-3, 5, 7-9 and export a new PDF instantly.
+            Choose pages with clicks or enter ranges like 1-3, 5, 7-9 and export a new PDF.
           </p>
         </div>
 

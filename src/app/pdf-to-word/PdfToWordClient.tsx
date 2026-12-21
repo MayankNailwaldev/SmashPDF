@@ -6,6 +6,7 @@ import { downloadBlob } from "@/lib/download-file";
 import { getPdfBaseName, validatePdfFile } from "@/lib/client-file-validation";
 import { createWordDocx, extractPdfText } from "@/lib/pdf/convert";
 import { parsePdfError } from "@/lib/pdf-utils";
+import { SERVER_UPLOAD_RETENTION_COPY } from "@/lib/tool-privacy";
 
 export default function PdfToWordPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -82,7 +83,7 @@ export default function PdfToWordPage() {
           Convert PDF to Word free online with SmashPDF. Extract selectable text into a basic Word document; scanned pages need OCR first, and complex layouts may need cleanup.
         </p>
         <p className="mt-2 text-center text-sm text-slate-500 dark:text-slate-400">
-          Complex layouts, tables, columns, and images may not carry over. Text is extracted on SmashPDF servers and deleted after processing.
+          Complex layouts, tables, columns, and images may not carry over. Text is extracted on SmashPDF servers. {SERVER_UPLOAD_RETENTION_COPY}
         </p>
 
         <div className="mt-8 space-y-6">

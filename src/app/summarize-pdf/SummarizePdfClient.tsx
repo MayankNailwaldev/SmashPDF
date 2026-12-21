@@ -6,6 +6,7 @@ import { downloadBlob } from "@/lib/download-file";
 import { getPdfBaseName, validatePdfFile } from "@/lib/client-file-validation";
 import { extractPdfText, summarizeText, SummaryLength } from "@/lib/pdf/convert";
 import { parsePdfError } from "@/lib/pdf-utils";
+import { SERVER_UPLOAD_RETENTION_COPY } from "@/lib/tool-privacy";
 
 export default function SummarizePdfPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -91,7 +92,7 @@ export default function SummarizePdfPage() {
           This is an extractive summary: it selects important sentences from the source rather than writing new text.
         </p>
         <p className="mt-2 text-center text-sm text-slate-500 dark:text-slate-400">
-          Selectable text is extracted on SmashPDF servers and the uploaded PDF is deleted after processing. If OCR is needed, it runs in your browser. The summary is created locally; no AI provider receives your text.
+          Selectable text is extracted on SmashPDF servers. If OCR is needed, it runs in your browser. The summary is created locally; no AI provider receives your text. {SERVER_UPLOAD_RETENTION_COPY}
         </p>
 
         <div className="mt-8 space-y-6">

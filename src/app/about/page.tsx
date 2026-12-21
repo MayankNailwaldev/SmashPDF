@@ -3,7 +3,7 @@ import { PUBLIC_CONTACT_EMAIL } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "Learn why SmashPDF exists and how our fast, free PDF tools stay private and easy to use.",
+  description: "Learn about SmashPDF's free PDF tools, browser and server processing, and the file-handling information shown on each tool page.",
   alternates: {
     canonical: "/about",
   },
@@ -43,7 +43,7 @@ export default function AboutPage() {
             We offer practical PDF tools like merge, split, compress, convert, OCR, and sign in a browser interface. Each tool page states whether files stay on your device or are uploaded for server processing.
           </p>
           <p className="mt-4 text-slate-600 dark:text-slate-300">
-            SmashPDF is free, built for speed, and made so users can get work done without creating an account.
+            SmashPDF&apos;s core tools are free to use and do not require an account. Each tool page explains its processing method and limitations.
           </p>
         </section>
 

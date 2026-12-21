@@ -5,7 +5,6 @@ import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/footer/Footer";
 import ProcessingBadge from "@/components/tools/ProcessingBadge";
-import ToolSeoContent from "@/components/seo/ToolSeoContent";
 import LazyAnalytics from "@/components/analytics/LazyAnalytics";
 
 const geistSans = Geist({
@@ -22,12 +21,12 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://smashpdf.online"),
 
   title: {
-    default: "SmashPDF - Free Online PDF Tools",
+    default: "Free Online PDF Tools: Convert, Merge & Edit | SmashPDF",
     template: "%s | SmashPDF",
   },
 
   description:
-    "Free PDF tools with clear file-handling labels. Most process documents in your browser; server tools explain their upload and cleanup practices.",
+    "Free PDF tools to merge, convert, compress, sign, and edit documents. Check whether each tool runs in your browser or uploads files; no account needed.",
 
   authors: [{ name: "SmashPDF" }],
 
@@ -38,8 +37,8 @@ export const metadata: Metadata = {
   },
 
   openGraph: {
-    title: "SmashPDF",
-    description: "PDF tools with clear labels showing whether files stay in your browser or are uploaded for processing.",
+    title: "Free Online PDF Tools | SmashPDF",
+    description: "Convert, merge, compress, sign, and edit PDFs with free online PDF tools. See clear privacy labels and start without an account.",
     siteName: "SmashPDF",
     type: "website",
     url: "https://smashpdf.online",
@@ -55,8 +54,8 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: "SmashPDF",
-    description: "Free PDF tools with clear file-handling information.",
+    title: "Free Online PDF Tools | SmashPDF",
+    description: "Convert, merge, compress, sign, and edit PDFs with free online PDF tools. See clear privacy labels and start without an account.",
     images: ["/og-image.png"],
   },
 
@@ -68,6 +67,27 @@ export const metadata: Metadata = {
     icon: "/logo.svg",
     apple: "/logo.svg",
   },
+};
+
+const siteSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://smashpdf.online/#organization",
+      name: "SmashPDF",
+      url: "https://smashpdf.online/",
+      logo: "https://smashpdf.online/logo.svg",
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://smashpdf.online/#website",
+      name: "SmashPDF",
+      url: "https://smashpdf.online/",
+      publisher: { "@id": "https://smashpdf.online/#organization" },
+      inLanguage: "en",
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -82,6 +102,27 @@ export default function RootLayout({
     >
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteSchema).replace(/</g, "\\u003c") }}
+        />
+        <Script id="monetag-service-worker" strategy="afterInteractive">
+          {`
+              if ("serviceWorker" in navigator) {
+                  window.addEventListener("load", function () {
+                      navigator.serviceWorker.register("/sw.js").catch(function (error) {
+                          console.error("Failed to register Monetag service worker:", error);
+                      });
+                  });
+              }
+          `}
+        </Script>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(s){s.dataset.zone='12530748',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))",
+          }}
+        />
         <Script
           id="adsense"
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2001698435954114"
@@ -112,7 +153,6 @@ export default function RootLayout({
         <ProcessingBadge />
         <div className="flex-1">
           {children}
-          <ToolSeoContent />
         </div>
         <Footer />
         <LazyAnalytics />

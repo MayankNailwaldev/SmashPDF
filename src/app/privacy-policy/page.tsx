@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PUBLIC_CONTACT_EMAIL } from "@/lib/constants";
+import { SERVER_UPLOAD_RETENTION_COPY } from "@/lib/tool-privacy";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -27,7 +28,7 @@ export default function PrivacyPolicyPage() {
         <p className="text-sm font-semibold uppercase tracking-[0.25em] text-blue-600">Privacy Policy</p>
         <h1 className="mt-4 text-4xl font-bold text-slate-900 dark:text-white">Privacy policy for SmashPDF</h1>
         <p className="mt-4 text-lg text-slate-600 dark:text-slate-300">
-          This policy describes how SmashPDF processes files and site data. Last updated: December 19, 2026.
+          This policy describes how SmashPDF processes files and site data. Last updated: December 21, 2026.
         </p>
 
         <section className="mt-10">
@@ -36,7 +37,7 @@ export default function PrivacyPolicyPage() {
             Browser-based tools process files on your device. This includes Image to PDF, Merge PDF, Split PDF, Compress PDF, PDF to Image, Rotate PDF, Extract Pages, Watermark PDF, Protect PDF, Unlock PDF, OCR PDF, Delete Pages, Reorder Pages, Crop PDF, Redact PDF, PDF to PowerPoint, HTML to PDF, Word to PDF, and Excel to PDF. Protect PDF uses AES-256 encryption in a browser worker; Unlock PDF decrypts a file with its known password in a browser worker. Neither tool uploads the PDF or passwords to SmashPDF.
           </p>
           <p className="mt-4 text-slate-600 dark:text-slate-300">
-            Sign PDF, PDF to Word, PDF to Excel, Summarize PDF, and Translate PDF upload a source PDF to SmashPDF for processing or text extraction. Server uploads are limited to 50 MB. Successful requests remove temporary files when processing finishes; a cleanup job checks every five minutes and removes stale workspaces older than 15 minutes. Hosting systems may retain request metadata under their own operational logging policies.
+            Sign PDF uploads the selected PDF and signature image to SmashPDF. PDF to Word, PDF to Excel, Summarize PDF, and Translate PDF upload a source PDF for processing or text extraction. Server PDFs are limited to 50 MB; the Sign PDF signature image has its own displayed limit. {SERVER_UPLOAD_RETENTION_COPY} Hosting systems may separately retain request metadata under their own operational logging policies.
           </p>
         </section>
 
@@ -88,7 +89,7 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <p className="mt-10 border-t border-slate-200 pt-6 text-sm text-slate-500 dark:border-slate-700 dark:text-slate-400">
-          Last updated: December 19, 2026
+          Last updated: December 21, 2026
         </p>
       </div>
     </main>

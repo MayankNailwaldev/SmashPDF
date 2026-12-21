@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PUBLIC_CONTACT_EMAIL } from "@/lib/constants";
+import { SERVER_UPLOAD_RETENTION_COPY } from "@/lib/tool-privacy";
 
 export const metadata: Metadata = {
   title: "Terms of Service",
@@ -43,7 +44,7 @@ export default function TermsOfServicePage() {
         <section className="mt-10">
           <h2 className="text-2xl font-semibold text-slate-900 dark:text-white">File handling and privacy</h2>
           <p className="mt-4 text-slate-600 dark:text-slate-300">
-            Server-side tools upload files temporarily and remove them when processing finishes; a cleanup job checks for stale workspaces every five minutes and removes those older than 15 minutes. Server uploads are limited to 50 MB. Translate PDF requires consent before the PDF is uploaded to SmashPDF and may send extracted text to Google Translate or its MyMemory fallback. Third-party providers have their own terms and retention policies. You are responsible for keeping your own copies and for having the right to process your files.
+            Server-side tools upload files to SmashPDF for processing. {SERVER_UPLOAD_RETENTION_COPY} Server uploads are limited to 50 MB. Translate PDF requires consent before extracted text is sent to Google Translate or its MyMemory fallback. Third-party providers have their own terms and retention policies. You are responsible for keeping your own copies and for having the right to process your files.
           </p>
         </section>
 

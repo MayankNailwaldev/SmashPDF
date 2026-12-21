@@ -4,6 +4,7 @@ import { useState } from "react";
 import FileUpload from "@/components/upload/FileUpload";
 import { downloadBlob } from "@/lib/download-file";
 import { getPdfBaseName, validatePdfFile } from "@/lib/client-file-validation";
+import { SERVER_UPLOAD_RETENTION_COPY } from "@/lib/tool-privacy";
 
 export default function SignPdfPage() {
   const [pdfFile, setPdfFile] = useState<File | null>(null);
@@ -76,7 +77,7 @@ export default function SignPdfPage() {
       <div className="mx-auto max-w-4xl px-6">
         <h1 className="text-center text-4xl font-extrabold text-slate-900 dark:text-white">Sign PDF</h1>
         <p className="mt-4 text-center text-slate-600 dark:text-slate-300">
-          Add a PNG or JPEG signature image to a PDF page. The PDF is uploaded to SmashPDF and deleted after processing.
+          Add a PNG or JPEG signature image to a PDF page. The PDF is uploaded to SmashPDF. {SERVER_UPLOAD_RETENTION_COPY}
         </p>
 
         <div className="mt-8 space-y-6">

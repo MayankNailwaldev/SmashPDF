@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import posts from "../posts-data";
 import { tools } from "@/data/tools";
 
@@ -49,6 +50,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       title,
       description: post.excerpt.slice(0, 159),
       publishedTime: post.date,
+      modifiedTime: post.updated ?? post.date,
       images: [{ url: post.image, width: 1200, height: 630, alt: post.imageAlt }],
     },
     twitter: {
@@ -74,8 +76,9 @@ export default async function PostPage({ params }: Params) {
     headline: post.title,
     description: post.excerpt,
     image: post.image,
-    datePublished: post.date,
-    author: { "@type": "Organization", name: "SmashPDF" },
+    datePublished: `${post.date}T00:00:00+05:30`,
+    dateModified: `${post.updated ?? post.date}T00:00:00+05:30`,
+    author: { "@type": "Organization", name: "SmashPDF", url: "https://smashpdf.online/about" },
     publisher: {
       "@type": "Organization",
       name: "SmashPDF",
@@ -83,13 +86,29 @@ export default async function PostPage({ params }: Params) {
     },
     mainEntityOfPage: `https://smashpdf.online/blog/${post.slug}`,
   };
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://smashpdf.online/" },
+      { "@type": "ListItem", position: 2, name: "Blog", item: "https://smashpdf.online/blog" },
+      { "@type": "ListItem", position: 3, name: post.title, item: `https://smashpdf.online/blog/${post.slug}` },
+    ],
+  };
 
   return (
     <main className="min-h-screen bg-slate-50 px-6 py-24 dark:bg-slate-950">
       <div className="mx-auto max-w-3xl">
         <article className="card overflow-hidden">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={post.image} alt={post.imageAlt} className="h-72 w-full object-cover" />
+          <div className="relative h-72 w-full">
+            <Image
+              src={post.image}
+              alt={post.imageAlt}
+              fill
+              sizes="(max-width: 768px) 100vw, 768px"
+              className="object-cover"
+            />
+          </div>
           <div className="p-6 md:p-8">
             <div className="flex flex-wrap items-center gap-3 text-sm text-slate-500 dark:text-slate-400">
               <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-blue-700 dark:bg-blue-950/60 dark:text-blue-300">
@@ -116,6 +135,7 @@ export default async function PostPage({ params }: Params) {
         </article>
       </div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(articleSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbSchema) }} />
     </main>
   );
 }

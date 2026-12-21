@@ -11,12 +11,12 @@ export default function Footer() {
               <Image src="/logo.svg" alt="SmashPDF logo" width={40} height={40} className="h-10 w-10 rounded-full object-contain" />
               <div>
                 <div className="text-lg font-semibold">SmashPDF</div>
-                <div className="text-sm text-slate-300">Fast, private PDF tools in your browser</div>
+                <div className="text-sm text-slate-300">Free PDF tools with clear file-handling labels</div>
               </div>
             </div>
 
             <p className="mt-4 text-sm text-slate-300">
-              Each tool clearly labels whether your file stays in your browser or is uploaded for server processing. Server uploads are temporary and automatically cleaned up.
+              Each tool labels whether it runs in your browser or uploads a file to SmashPDF. See the <Link href="/privacy-policy" className="underline">Privacy Policy</Link> for the shared-file cleanup details.
             </p>
             <p className="mt-3 text-sm text-slate-300">Free forever; advertising helps fund hosting and development.</p>
           </div>

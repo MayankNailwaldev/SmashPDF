@@ -6,6 +6,7 @@ import { downloadBlob } from "@/lib/download-file";
 import { getPdfBaseName, validatePdfFile } from "@/lib/client-file-validation";
 import { extractPdfText, translateText } from "@/lib/pdf/convert";
 import { parsePdfError } from "@/lib/pdf-utils";
+import { SERVER_UPLOAD_RETENTION_COPY } from "@/lib/tool-privacy";
 
 const languages = [
   { code: "en", label: "English" },
@@ -109,7 +110,7 @@ export default function TranslatePdfPage() {
         <div className="mt-8 space-y-6">
           <div className="rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950 dark:border-amber-700 dark:bg-amber-950/40 dark:text-amber-100">
             <p>
-              Before continuing: your PDF is uploaded to SmashPDF for text extraction and deleted after processing. Extracted text is sent to Google Translate; if it fails, text may be sent to MyMemory. Both providers receive text outside your device and have their own data practices. Do not continue with confidential text unless you accept this sharing.
+              Before continuing: your PDF is uploaded to SmashPDF for text extraction. {SERVER_UPLOAD_RETENTION_COPY} Extracted text is sent to Google Translate; if it fails, text may be sent to MyMemory. Both providers receive text outside your device and have their own data practices. Do not continue with confidential text unless you accept this sharing.
             </p>
             <label className="mt-3 flex items-start gap-3">
               <input

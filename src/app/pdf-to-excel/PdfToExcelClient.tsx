@@ -6,6 +6,7 @@ import { downloadBlob } from "@/lib/download-file";
 import { getPdfBaseName, validatePdfFile } from "@/lib/client-file-validation";
 import { createExcelFromText, extractPdfText } from "@/lib/pdf/convert";
 import { parsePdfError } from "@/lib/pdf-utils";
+import { SERVER_UPLOAD_RETENTION_COPY } from "@/lib/tool-privacy";
 
 export default function PdfToExcelPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -70,7 +71,7 @@ export default function PdfToExcelPage() {
       <div className="mx-auto max-w-4xl px-6">
         <h1 className="text-center text-4xl font-extrabold text-slate-900 dark:text-white">PDF to Excel</h1>
         <p className="mt-4 text-center text-slate-600 dark:text-slate-300">
-          Extract selectable text into a simple spreadsheet. Selectable text is extracted on SmashPDF servers and the uploaded PDF is deleted after processing; OCR fallback runs in your browser.
+          Extract selectable text into a simple spreadsheet. Selectable text is extracted on SmashPDF servers; OCR fallback runs in your browser. {SERVER_UPLOAD_RETENTION_COPY}
         </p>
         <p className="mt-2 text-center text-sm text-slate-500 dark:text-slate-400">
           This creates a basic text list; it does not reconstruct complex tables or spreadsheet formulas.

@@ -1,103 +1,122 @@
+import { SERVER_UPLOAD_RETENTION_COPY } from "@/lib/tool-privacy";
+
 const posts = [
   {
     slug: "how-to-merge-pdfs",
     title: "How to Merge PDFs",
-    excerpt: "A practical guide to combining multiple PDFs into one clean document without losing formatting or quality.",
+    excerpt: "How to combine PDF files in order without a watermark, and what to check before sharing the finished document.",
     date: "2026-08-01",
+    updated: "2026-12-21",
     category: "How-to",
     readTime: "5 min read",
     image: "/images/blog-merge.png",
     imageAlt: "Illustration of multiple PDF documents being combined",
+    targetKeyword: "merge PDF files without watermark",
+    outline: ["Prepare and order source files", "Merge and inspect the combined PDF", "Common errors and privacy checks"],
     content: `
-      <h2>Combine PDFs quickly and confidently</h2>
-      <p>Merging PDFs is one of the most common document tasks. Whether you're preparing a report, putting together a contract package, or creating a single delivery file for a client, a merged PDF keeps everything together in the right order.</p>
-      <h3>Best practice steps</h3>
-      <ul>
-        <li>Start by collecting the final versions of each document before you merge them.</li>
-        <li>Rename files with a meaningful order, like <em>01-Agenda.pdf</em>, <em>02-Report.pdf</em>, and <em>03-Appendix.pdf</em>.</li>
-        <li>Use a tool that preserves page order and supports drag-and-drop so you can reorder files visually.</li>
-      </ul>
-      <h3>Keep formatting intact</h3>
-      <p>Many PDF merging tools simply concatenate files. Choose one that preserves the original page size and document settings so the merged output looks consistent and prints correctly.</p>
-      <p>SmashPDF makes it easy to merge PDFs in the browser without uploading sensitive content to a third-party server, so you can stay productive with better privacy.</p>
+      <h2>Prepare the files before you merge</h2>
+      <p>A merged PDF is useful for assembling a report, application, invoice packet, class notes, or a set of signed pages. The safest first step is to gather the final versions of the files you intend to combine. Merging does not resolve conflicting edits, so check filenames, dates, and page counts before you start. Keep a separate copy of every original until you have inspected the finished document.</p>
+      <p>Choose the order deliberately. A simple naming scheme such as <em>01-cover.pdf</em>, <em>02-form.pdf</em>, and <em>03-appendix.pdf</em> makes the intended sequence easy to check. If your merge tool supports reordering, use its file list to confirm the sequence rather than relying only on alphabetical order.</p>
+      <h2>How to merge PDF files</h2>
+      <ol>
+        <li>Open the <a href="/merge-pdf">Merge PDF tool</a> and select at least two PDF files.</li>
+        <li>Arrange the documents in reading order. Check that the cover, forms, and appendices are where you expect.</li>
+        <li>Start the merge and wait for processing to finish.</li>
+        <li>Download the new PDF, then inspect the first and last page from each source document.</li>
+      </ol>
+      <p>SmashPDF combines files locally in a browser worker. The current tool preserves each source page's dimensions and content rather than converting every page into an image. This keeps existing selectable text available when the source PDF contains it. Different page sizes can remain different in the result, so check the output in a viewer or print preview if uniform paper size matters.</p>
+      <h2>What to check in the result</h2>
+      <p>Look for blank pages, an unexpected order, rotated scans, and password-protected documents that did not load. The merge operation does not add a watermark. It also does not certify signatures or remove passwords. If the order needs changing after merging, use <a href="/reorder-pages">Reorder PDF Pages</a>; if you only need selected pages, use <a href="/extract-pages">Extract Pages</a>. For a very long file, split it into smaller sections with <a href="/split-pdf">Split PDF</a>.</p>
+      <p>There is no need to upload documents to this browser-based merge workflow. Still, avoid processing a file you are not authorized to use, and verify that the downloaded packet contains only pages intended for its recipient.</p>
     `,
   },
   {
     slug: "how-to-compress-pdf-without-losing-quality",
     title: "How to Compress PDF Without Losing Quality",
     excerpt: "Learn the right balance between file size and appearance so your PDFs stay sharp while becoming easier to share.",
+    targetKeyword: "compress PDF without losing quality",
+    outline: ["Check what makes a PDF large", "Choose a compression method", "Review text, images, and output size"],
     date: "2026-08-01",
+    updated: "2026-12-21",
     category: "How-to",
     readTime: "6 min read",
     image: "/images/blog-compress.png",
     imageAlt: "Illustration comparing PDF file sizes before and after compression",
     content: `
-      <h2>Compress PDFs without sacrificing readability</h2>
-      <p>Reducing PDF size is essential for email, web publishing, and storage. The secret is to remove excess weight while keeping the content crisp and usable.</p>
-      <h3>What to compress first</h3>
+      <h2>Can you shrink a PDF without losing quality?</h2>
+      <p>Sometimes, but there is no single setting that makes every PDF smaller while preserving every detail. A file dominated by large photographs may respond well to image downsampling. A text-heavy PDF may already be compact, and rewriting it as page images can make it larger while making the text impossible to select or search. Start by keeping an untouched copy and checking the file size and content type.</p>
+      <h2>Choose the right approach for the source</h2>
       <ul>
-        <li>Images are usually the largest part of a PDF. Downsample them to 150–200 DPI for screen use.</li>
-        <li>Fonts can often be subset to remove unused characters, which cuts file size without changing text appearance.</li>
-        <li>Unneeded metadata, bookmarks, and embedded thumbnails can also be removed safely.</li>
+        <li><strong>Scanned pages or photographs:</strong> image downsampling can reduce size, but fine print and small characters may become less legible.</li>
+        <li><strong>Text and vector graphics:</strong> prefer a lossless optimizer that preserves text objects, fonts, links, and vector paths. SmashPDF's current compression tool does not do this.</li>
+        <li><strong>Unneeded pages:</strong> remove them or split the document before compressing; this reduces the amount of content rather than changing its quality.</li>
+        <li><strong>Email limits:</strong> if the file is still too large, share a secure file link or split the PDF instead of repeatedly lowering image quality.</li>
       </ul>
-      <h3>Use compression wisely</h3>
-      <p>Preserving quality means choosing the right compression settings. For photos, JPEG compression works well if you keep the quality level high enough, and for line art, lossless compression is often best.</p>
-      <p>With SmashPDF, you can test compression levels instantly and download a preview so you can compare file size to visual quality before sharing.</p>
+      <h2>What SmashPDF compression changes</h2>
+      <p>The <a href="/compress-pdf">SmashPDF Compress PDF tool</a> renders each page to a JPEG image and builds a new PDF. Its Low, Medium, and High presets trade image detail for size, and the result shows the actual before-and-after sizes. This process rasterizes text, links, and vector content. The result is not searchable or selectable, and it may be larger than the original. It is therefore not a lossless compressor and cannot promise quality preservation.</p>
+      <p>Choose a preset, compare the result size, and inspect small text and line art at normal viewing size before keeping the output. If it is larger or blurry, keep the original. <a href="/ocr-pdf">OCR PDF</a> can add a recognized text layer to an image-based result, but OCR does not restore original font data or guarantee perfect recognition. For more targeted changes, try <a href="/extract-pages">Extract Pages</a> or <a href="/split-pdf">Split PDF</a>.</p>
     `,
   },
   {
     slug: "best-pdf-editor-2026",
-    title: "Best PDF Editor 2026",
-    excerpt: "What to look for in a modern PDF editor and which features matter most for everyday document work.",
+    title: "Choosing a PDF Editor in 2026: Features to Compare",
+    excerpt: "A practical checklist for comparing PDF editors by conversion quality, privacy, accessibility, limits, and cost.",
+    targetKeyword: "best PDF editor 2026",
+    outline: ["Match features to the task", "Compare privacy and file handling", "Test quality, accessibility, and limits"],
     date: "2026-08-01",
+    updated: "2026-12-21",
     category: "Reviews",
     readTime: "7 min read",
     image: "/images/blog-editor.png",
     imageAlt: "Illustration of common PDF editing controls",
     content: `
-      <h2>Choosing the best PDF editor for 2026</h2>
-      <p>A great PDF editor does more than just open files. It helps you merge, compress, annotate, and export documents with the least friction.</p>
-      <h3>Top features to prioritize</h3>
+      <h2>Start with the task you need to finish</h2>
+      <p>There is no universally best PDF editor for every workflow. A student combining lecture notes needs reliable page ordering; an office worker filling and signing forms may need form support and identity verification; an archivist may care most about searchable text and long-term compatibility. Write down the exact task, the source file type, and what the finished file must preserve before comparing products.</p>
+      <h2>Use a practical comparison checklist</h2>
       <ul>
-        <li>Fast page rearranging and merging so you can build packages without extra steps.</li>
-        <li>Secure in-browser or local processing so your files stay private.</li>
-        <li>Export options such as PDF-to-Word, PDF-to-Image, and text extraction.</li>
+        <li><strong>Editing and organization:</strong> Can you merge, split, extract, rotate, reorder, and delete pages without rebuilding the document?</li>
+        <li><strong>Conversion quality:</strong> Does a PDF-to-Word export preserve reading order, tables, and headings for your specific file? Does image-based output remain searchable when you need it?</li>
+        <li><strong>Privacy:</strong> Does the product say which actions run locally and which upload your file? Check retention wording and whether external services receive extracted text.</li>
+        <li><strong>Limits and reliability:</strong> Test a representative document, including a large file and a scan, and note page, size, and format limits.</li>
+        <li><strong>Accessibility and usability:</strong> Try keyboard navigation, readable labels, mobile layout, and clear error messages.</li>
+        <li><strong>Cost and restrictions:</strong> Check the current plan, watermark rules, account requirements, and commercial-use terms on the vendor's site.</li>
       </ul>
-      <h3>When simplicity wins</h3>
-      <p>For many users, the best editor is one that requires no install and has a clean interface. Avoid tools that hide common actions behind multiple menus.</p>
-      <p>SmashPDF combines modern editor features with speedy browser-based workflows, making it a strong choice for anyone who needs smart PDF tools in 2026.</p>
+      <h2>Compare with your own files</h2>
+      <p>Marketing descriptions cannot predict how a complex file will convert. Test one typical file and inspect the output in a second viewer. Look for missing glyphs, shifted tables, page-size changes, flattened signatures, and lost bookmarks. For high-stakes records, keep the source and verify the output before sending it.</p>
+      <p>SmashPDF provides individual browser-based utilities for <a href="/merge-pdf">merging</a>, <a href="/delete-pages">page deletion</a>, and <a href="/rotate-pdf">rotation</a>, plus server-based text extraction for <a href="/pdf-to-word">PDF to Word</a>. The processing label and <a href="/privacy-policy">privacy policy</a> explain where files go. This focused toolset may suit occasional tasks; it is not a full desktop editor or a certificate-backed e-signature service. Compare current feature lists and terms directly before choosing any provider.</p>
     `,
   },
   {
     slug: "jpg-vs-png",
     title: "JPG vs PNG",
     excerpt: "Understand when to use JPG or PNG images inside a PDF and how your choice affects file size, quality, and compatibility.",
+    targetKeyword: "JPG vs PNG for PDF",
+    outline: ["Compare compression types", "Choose for photos or graphics", "Build and inspect a PDF"],
     date: "2026-08-01",
+    updated: "2026-12-21",
     category: "Guide",
     readTime: "5 min read",
     image: "/images/blog-jpg-vs-png.png",
     imageAlt: "Illustration comparing JPG and PNG image formats",
     content: `
-      <h2>JPG vs PNG: which image format belongs in your PDF?</h2>
-      <p>Picking the right image format makes a big difference in PDF size and visual quality. JPG is usually best for photos, while PNG is better for graphics with sharp edges or transparent backgrounds.</p>
-      <h3>When to use JPG</h3>
-      <ul>
-        <li>Photos, illustrations, and scanned pages where a small amount of compression is acceptable.</li>
-        <li>Large images that need to stay lightweight for sharing.</li>
-      </ul>
-      <h3>When to use PNG</h3>
-      <ul>
-        <li>Logos, diagrams, and screenshots with text or fine edges.</li>
-        <li>Images where transparency or crisp contrast matters.</li>
-      </ul>
-      <p>In PDF workflows, you can often convert graphics to PNG and photos to JPG to get the best balance between preview quality and file size.</p>
+      <h2>JPG and PNG solve different image problems</h2>
+      <p>JPG (JPEG) is a lossy format that often keeps photographs relatively small by discarding some image information. PNG uses lossless compression and is usually a better fit for screenshots, charts, logos, and artwork with sharp edges or flat colors. Neither format is always smaller: image dimensions, content, and export settings all affect the result.</p>
+      <h2>When to choose JPG</h2>
+      <p>Use JPG for photographs and continuous-tone images when a small amount of compression is acceptable. Re-saving a JPG repeatedly can introduce additional artifacts, especially around text and high-contrast boundaries. If an image contains fine labels or thin lines, zoom in on the final PDF to check whether the compression has blurred them.</p>
+      <h2>When to choose PNG</h2>
+      <p>PNG is useful for diagrams, interface screenshots, scanned text, and graphics that need crisp edges. It also supports transparency, although the background appearance depends on how the image is placed in the PDF. A large PNG photograph can be much larger than a comparable JPG, so compare actual file sizes instead of assuming one format is always lighter.</p>
+      <h2>Combine images into a PDF</h2>
+      <p>Before converting, make the images a consistent orientation and put them in the intended reading order. Use the <a href="/image-to-pdf">Image to PDF tool</a> to create one page per image, then inspect page dimensions, cropping, and readability. The tool places each image on an A4 page and does not add searchable text, so text embedded in a picture remains an image. If you have an existing document, use <a href="/pdf-to-image">PDF to Image</a> for page previews or <a href="/compress-pdf">Compress PDF</a> with the understanding that its output rasterizes pages. Keep original images if you may need to edit them later.</p>
     `,
   },
   {
     slug: "convert-pdf-to-word-free",
     title: "Convert PDF to Word Free",
     excerpt: "How to convert PDFs to editable Word documents for free, with tips for preserving formatting and reducing cleanup.",
+    targetKeyword: "convert PDF to Word keeping formatting",
+    outline: ["Check for selectable text", "Extract text to DOCX", "Use OCR for scans and review the result"],
     date: "2026-08-01",
+    updated: "2026-12-21",
     category: "How-to",
     readTime: "6 min read",
     image: "/images/blog-convert-word.png",
@@ -105,6 +124,7 @@ const posts = [
     content: `
       <h2>Convert PDF to Word without paying for expensive software</h2>
       <p>Free PDF-to-Word conversion is a great way to unlock editable content from reports, forms, and old documents.</p>
+      <p>A PDF is designed to display pages consistently, while a Word document reflows content for editing. Conversion reconstructs paragraphs and reading order from the page layout, so no converter can guarantee that every font, table, image, and line break will match the original exactly.</p>
       <p>Start with a copy of the PDF and check whether its text is selectable. A text-based file usually converts more cleanly than a scan because the characters and reading order are already available. If selecting text on the page does not work, run OCR first and inspect the recognized text before conversion. This helps avoid spending time correcting a DOCX that was built from an unreadable image.</p>
       <h3>Preserve formatting</h3>
       <ul>
@@ -114,7 +134,7 @@ const posts = [
       </ul>
       <h3>What to expect</h3>
       <p>Simple text-based PDFs often convert very cleanly. Scanned pages or documents with complex layouts may need a little manual cleanup afterwards.</p>
-      <p>SmashPDF offers a free PDF-to-Word workflow without an installation. The current converter extracts selectable text on SmashPDF servers and deletes the temporary file after processing; the output is a basic DOCX rather than a page-perfect copy. Review the processing note on the <a href="/pdf-to-word">PDF to Word tool</a> before using it with a sensitive document.</p>
+      <p>SmashPDF offers a free PDF-to-Word workflow without an installation. The converter extracts selectable text on SmashPDF servers and builds a basic DOCX rather than a page-perfect copy. The source PDF is uploaded for processing. ${SERVER_UPLOAD_RETENTION_COPY} Review the processing note on the <a href="/pdf-to-word">PDF to Word tool</a> before using it with a sensitive document.</p>
       <h3>A careful conversion workflow</h3>
       <ol>
         <li>Save a working copy of the source file and confirm it opens without a password.</li>
@@ -130,6 +150,7 @@ const posts = [
       <p><strong>Is PDF-to-Word conversion free?</strong> SmashPDF's converter can be used without installing paid software; check the current tool page for its file limit and processing details.</p>
       <p><strong>Will the DOCX look exactly like the PDF?</strong> No. The converter focuses on extracting text, so complex layout, tables, and images may need manual work or may not be included.</p>
       <p><strong>Can I convert a scanned PDF?</strong> Run OCR first, then review the recognized text. OCR can make mistakes with small print, handwriting, or low-quality scans.</p>
+      <p>If you need to convert a Word file in the other direction, use <a href="/word-to-pdf">Word to PDF</a>. Keep the original file until the converted text and structure have been checked.</p>
     `,
   },
   {
@@ -162,19 +183,19 @@ const posts = [
   },
   {
     slug: "introducing-smashpdf",
-    title: "Introducing SmashPDF: private PDF tools designed for modern teams",
-    excerpt: "Learn how SmashPDF keeps document work fast, private, and practical with browser-based tools that fit everyday workflows.",
+    title: "Introducing SmashPDF: PDF tools with clear file handling",
+    excerpt: "Learn about SmashPDF's PDF workflows and how to check whether a tool runs locally or uploads a file for processing.",
     date: "2026-07-30",
     category: "Product",
     readTime: "6 min read",
     image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?fit=crop&w=1200&h=630&q=80&fm=jpg",
     imageAlt: "A modern workspace with a laptop and PDF files on a desk",
     content: `
-      <h2>Built for fast, private document work</h2>
-      <p>SmashPDF was created for people who need reliable PDF actions without complicated setup. Our toolkit runs in the browser whenever possible, which means you can edit, combine, compress, and review documents with less friction and fewer privacy concerns.</p>
+      <h2>Browser and server-based processing</h2>
+      <p>SmashPDF was created for people who need common PDF actions without complicated setup. Many tools run in the browser, while Sign PDF, PDF to Word, PDF to Excel, Summarize PDF, and Translate PDF upload a file to SmashPDF for processing. Each tool page identifies its processing method, limitations, and relevant data handling.</p>
       <h3>Why this approach works</h3>
       <ul>
-        <li>Most operations stay on your device, reducing upload time and keeping files close to the user.</li>
+        <li>Browser-based operations keep the selected document on your device; server-based operations disclose when they upload a file.</li>
         <li>The interface is focused on common tasks, so teams can get from upload to download quickly.</li>
         <li>Every tool explains whether it uses client-side processing, OCR, or a server fallback.</li>
       </ul>
@@ -212,6 +233,7 @@ const posts = [
       <h3>Common questions</h3>
       <p><strong>Will compression always make a PDF smaller?</strong> No. Already-compressed images or vector-heavy files may not shrink, and image re-encoding can increase size.</p>
       <p><strong>How do I keep text searchable?</strong> Do not replace the only copy with a rasterized export. Keep the source, or add a reviewed text layer with <a href="/ocr-pdf">OCR PDF</a> when appropriate. See <a href="/compress-pdf">Compress PDF</a> for the current tool's limits.</p>
+      <p>For browser-based tools, processing stays on your device. For server-based tools, read the processing notice and Privacy Policy before selecting a sensitive document.</p>
     `,
   },
   {

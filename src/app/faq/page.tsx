@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PUBLIC_CONTACT_EMAIL } from "@/lib/constants";
+import { SERVER_UPLOAD_RETENTION_COPY } from "@/lib/tool-privacy";
 
 export const metadata: Metadata = {
   title: "PDF Tools FAQ",
@@ -22,11 +23,11 @@ export const metadata: Metadata = {
 const questions = [
   {
     question: "Where are my files processed?",
-    answer: "Each tool page has a processing badge. Browser-based tools, including Protect PDF and Unlock PDF, keep the selected document on your device. Sign PDF, PDF text extraction, Summarize PDF, and Translate PDF upload a PDF to SmashPDF for processing.",
+    answer: "Each tool page has a processing label. Browser-based tools, including Protect PDF and Unlock PDF, keep the selected document on your device. Sign PDF uploads the PDF and signature image; PDF to Word, PDF to Excel, Summarize PDF, and Translate PDF upload a source PDF to SmashPDF.",
   },
   {
     question: "How long are uploaded files retained?",
-    answer: "Successful server requests remove temporary files when processing finishes. A cleanup job checks every five minutes and removes stale workspaces older than 15 minutes. Hosting systems may keep operational request logs under their own retention policies.",
+    answer: SERVER_UPLOAD_RETENTION_COPY,
   },
   {
     question: "How do Protect PDF and Unlock PDF handle passwords?",
