@@ -206,7 +206,7 @@ try {
   await unlockPassword.type(password);
   await clickButton("Unlock PDF");
   await clickButton("Download unlocked PDF");
-  await verifyPages(await waitForDownload("sample_unlocked.pdf"), 3);
+  await verifyPages(await waitForDownload("sample_protected_unlocked.pdf"), 3);
   console.log("PASS unlock (known and wrong password)");
 
   assert.deepEqual(localPostRequests, [], "PDF file processing must not POST files to the server.");
