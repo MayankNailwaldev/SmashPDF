@@ -65,16 +65,6 @@ export default function ToolSeoContent() {
       answer: "A password-protected or corrupt file may not open in this tool. If you know the password, use Unlock PDF first, then return to this page. Never try to access a document you are not authorized to use.",
     },
   ];
-  const softwareSchema = {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    name: tool.title,
-    applicationCategory: "UtilitiesApplication",
-    operatingSystem: "Web browser",
-    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-    url: `${siteUrl}${pathname}`,
-    description,
-  };
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -137,7 +127,6 @@ export default function ToolSeoContent() {
         )}
       </section>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(softwareSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(faqSchema) }} />
     </>
   );

@@ -24,7 +24,7 @@ const descriptions: Record<string, string> = {
   "/watermark-pdf": "Add page numbers or a watermark to a PDF and download the result from your browser.",
   "/protect-pdf": "Protect PDF files with AES-256 encryption in your browser. Set a user password and optional owner password.",
   "/unlock-pdf": "Unlock a password-protected PDF with its known password, directly in your browser. Files stay on your device.",
-  "/pdf-to-word": "Convert searchable PDF text to Word online. Scanned documents need OCR; complex layouts may change.",
+  "/pdf-to-word": "Convert PDF to Word free online with SmashPDF. Extract searchable text into an editable DOCX; scanned pages need OCR and complex layouts may change.",
   "/pdf-to-excel": "Extract PDF text into a simple Excel spreadsheet. Scanned pages use browser OCR when needed.",
   "/excel-to-pdf": "Convert an XLS or XLSX worksheet to PDF in your browser. No account or upload required.",
   "/word-to-pdf": "Convert DOCX text to PDF online in your browser. Complex formatting, tables, and images may not carry over.",
@@ -288,7 +288,9 @@ export function getToolMetadata(path: string): Metadata {
   if (!tool || !description) {
     return { title: "PDF Tool", description: "Use free PDF tools from SmashPDF." };
   }
-  const title = `${tool.title} Online Free | SmashPDF`;
+  const title = path === "/pdf-to-word"
+    ? "PDF to Word Free Online | SmashPDF"
+    : `${tool.title} Online Free | SmashPDF`;
   return {
     title: { absolute: title },
     description,

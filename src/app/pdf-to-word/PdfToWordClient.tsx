@@ -77,9 +77,9 @@ export default function PdfToWordPage() {
   return (
     <main className="min-h-screen bg-slate-50 py-20 dark:bg-slate-950">
       <div className="mx-auto max-w-4xl px-6">
-        <h1 className="text-center text-4xl font-extrabold text-slate-900 dark:text-white">PDF to Word</h1>
+        <h1 className="text-center text-4xl font-extrabold text-slate-900 dark:text-white">PDF to Word Free Online</h1>
         <p className="mt-4 text-center text-slate-600 dark:text-slate-300">
-          Extract selectable PDF text and organize it into paragraphs and likely headings in a Word document.
+          Convert PDF to Word free online with SmashPDF. Extract selectable text into a basic Word document; scanned pages need OCR first, and complex layouts may need cleanup.
         </p>
         <p className="mt-2 text-center text-sm text-slate-500 dark:text-slate-400">
           Complex layouts, tables, columns, and images may not carry over. Text is extracted on SmashPDF servers and deleted after processing.
