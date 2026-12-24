@@ -18,10 +18,10 @@ export default function Hero() {
         </p>
 
         <div className="mt-10 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:justify-center">
-          <a href="/image-to-pdf" aria-label="Open Image to PDF tool" className="btn-primary inline-flex w-full items-center justify-center px-6 py-3 text-base font-semibold rounded-full sm:w-auto sm:text-lg">
-            Start with Image → PDF
+          <a href="/image-to-pdf" aria-label="Start with Image to PDF" className="btn-primary inline-flex w-full items-center justify-center px-6 py-3 text-base font-semibold rounded-full sm:w-auto sm:text-lg">
+            Start with Image to PDF
           </a>
-          <a href="#tools" aria-label="See all PDF tools" className="inline-flex w-full items-center justify-center rounded-full border border-slate-300 bg-white px-6 py-3 text-base font-semibold text-slate-900 transition hover:border-blue-600 hover:text-blue-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800 sm:w-auto sm:text-lg">
+          <a href="#tools" aria-label="Browse all tools" className="inline-flex w-full items-center justify-center rounded-full border border-slate-300 bg-white px-6 py-3 text-base font-semibold text-slate-900 transition hover:border-blue-600 hover:text-blue-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800 sm:w-auto sm:text-lg">
             Browse all tools
           </a>
         </div>
@@ -42,10 +42,10 @@ export default function Hero() {
             <h2 className="mt-4 text-xl font-semibold text-slate-900 dark:text-white">No sign-ups</h2>
             <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">Use the tools immediately with no login required and no hidden fees.</p>
           </div>
-          <p className="mt-8 text-sm text-slate-600 dark:text-slate-400">
-            Free forever. Advertising helps fund hosting and development; core PDF tools do not require a paid plan.
-          </p>
         </div>
+        <p className="mx-auto mt-8 max-w-2xl text-sm text-slate-600 dark:text-slate-400">
+          Free forever. Advertising helps fund hosting and development; core PDF tools do not require a paid plan.
+        </p>
       </div>
     </section>
   );

@@ -447,6 +447,156 @@ const posts = [
       <p><strong>Does converting to JPG preserve links and forms?</strong> No. The output is a page image, not an interactive copy of the PDF.</p>
     `,
   },
+  {
+    slug: "how-to-protect-pdf-with-a-password",
+    title: "How to Protect a PDF with a Password",
+    excerpt: "A practical guide to encrypting PDFs locally, sharing passwords safely, and checking whether the protected file opens.",
+    date: "2026-12-24",
+    updated: "2026-12-24",
+    category: "How-to",
+    readTime: "6 min read",
+    image: "/og-image.png",
+    imageAlt: "SmashPDF document security tools",
+    targetKeyword: "protect PDF with password",
+    outline: ["Choose a strong password", "Encrypt the PDF", "Share and verify the protected file"],
+    content: `
+      <h2>What password protection does</h2>
+      <p>Password protection can limit who can open or edit a PDF, but it is not the same as permanent removal of sensitive data or secure identity verification. The PDF still contains the source content; encryption limits access to a document until a recipient enters the correct password. If an edited or unlocked copy is shared later, the protection on that copy may no longer apply.</p>
+      <p>Use a unique password rather than a name, birth date, or reused account password. A password manager can create and store a strong value. Do not place the password in the same email or message as the protected PDF if both could be intercepted by the same account compromise.</p>
+      <h2>Protect a PDF locally</h2>
+      <ol>
+        <li>Open the <a href="/protect-pdf">Protect PDF tool</a> and select the final PDF.</li>
+        <li>Enter a user password and confirm it exactly. Optionally set a separate owner password.</li>
+        <li>Start encryption and download the output only after the browser reports that processing finished.</li>
+        <li>Open the downloaded file and verify that it asks for the password before showing the pages.</li>
+      </ol>
+      <p>SmashPDF's browser-based workflow uses AES-256 encryption and keeps the selected PDF and passwords on your device. The original file remains unchanged. An owner password, if provided separately, should be stored securely because it can grant additional document access.</p>
+      <h2>Share safely and test the result</h2>
+      <p>Send the encrypted PDF and password through separate channels. Tell the recipient which application or PDF viewer to use if the document has compatibility requirements. After sharing, keep your own unprotected source copy in a secure location until the recipient confirms that the protected file opens correctly.</p>
+      <p>Do not upload a PDF that you are not authorized to protect or share. Password encryption does not remove metadata, hidden pages, comments, or attachments from the original document. Use <a href="/redact-pdf">Redact PDF</a> for visual removal of sensitive areas and <a href="/unlock-pdf">Unlock PDF</a> only when you already have authorization and the known password.</p>
+      <h2>Common questions</h2>
+      <p><strong>Can SmashPDF recover a forgotten password?</strong> No. Keep the password in a trusted password manager or share it with the authorized recipient through a separate channel.</p>
+      <p><strong>Does encryption protect an already shared copy?</strong> No. Previously shared copies and screenshots are separate copies. Rotate passwords or credentials if access is later withdrawn.</p>
+    `,
+  },
+  {
+    slug: "how-to-split-large-pdf-files",
+    title: "How to Split a Large PDF into Individual Pages",
+    excerpt: "Use a browser PDF splitter to separate pages, choose relevant sections, and reduce the files you send.",
+    date: "2026-12-24",
+    updated: "2026-12-24",
+    category: "How-to",
+    readTime: "5 min read",
+    image: "/og-image.png",
+    imageAlt: "PDF pages being separated",
+    targetKeyword: "split large PDF files",
+    outline: ["Check the source", "Split or extract pages", "Review and share"],
+    content: `
+      <h2>When splitting is useful</h2>
+      <p>Splitting a PDF can make a document easier to upload, share, archive, or review. Use it when a portal accepts only certain pages, a recipient needs one section, or a form has a strict attachment-size limit. Splitting is different from extracting: splitting creates one file for every page, while extracting saves selected pages into a chosen subset.</p>
+      <h2>Split page files locally</h2>
+      <ol>
+        <li>Open <a href="/split-pdf">Split PDF</a> and select the source PDF.</li>
+        <li>Start the split operation and wait for one-page PDF files to appear.</li>
+        <li>Download only the needed numbered files and review their order.</li>
+      </ol>
+      <p>The browser-based operation copies each page into a separate PDF. The source remains unchanged, and individual files can be renamed to match their actual content.</p>
+      <h2>Extract a selected range instead</h2>
+      <p>If you need pages 2 through 5 rather than every page, use <a href="/extract-pages">Extract Pages</a>. Enter ranges such as <em>2-5</em>, or select thumbnails individually. This workflow preserves the original order of the selected pages and avoids downloading unnecessary files.</p>
+      <p>Check that printed page numbers match the PDF's internal page count. A cover or unnumbered title page can shift the range. Keep the original PDF until you have inspected the resulting filenames and page count.</p>
+      <h2>Before sending separate files</h2>
+      <p>Confirm that each output contains no unrelated confidential pages. Add clear names such as <em>application-pages-2-to-5.pdf</em> and verify every PDF before uploading it. Password-protected or corrupt source PDFs may fail and can require unlocking or a fresh export first.</p>
+    `,
+  },
+  {
+    slug: "how-to-sign-pdf-documents-online",
+    title: "How to Sign a PDF Document Online",
+    excerpt: "Understand the difference between an image signature and a certificate-backed digital signature, then place a signature safely.",
+    date: "2026-12-24",
+    updated: "2026-12-24",
+    category: "How-to",
+    readTime: "6 min read",
+    image: "/og-image.png",
+    imageAlt: "PDF signature image on a document",
+    targetKeyword: "sign PDF document online",
+    outline: ["Choose a signing method", "Prepare a signature image", "Add and verify the signature"],
+    content: `
+      <h2>Image signature versus digital signature</h2>
+      <p>An image signature places a PNG or JPEG visually on a page. It can show where someone signed, but it does not prove identity or create a cryptographic audit trail. A certificate-backed digital signature uses cryptographic certificates, identity verification, and often timestamping. Choose the type required by the recipient or governing process.</p>
+      <p>SmashPDF's <a href="/sign-pdf">Sign PDF tool</a> is a visual signature workflow. It does not claim to provide a legally recognized digital signature or certificate.</p>
+      <h2>Prepare the signature and document</h2>
+      <ol>
+        <li>Confirm which page and position need the signature.</li>
+        <li>Create a PNG or JPEG signature image on a neutral background. A transparent PNG is useful for clean placement.</li>
+        <li>Open Sign PDF, select the source PDF, add the signature image, and choose the one-based page number.</li>
+        <li>Process the document and inspect the downloaded copy before sharing it.</li>
+      </ol>
+      <p>The selected PDF and signature image are uploaded for server processing. Review the current privacy notice and retention wording before using confidential documents. The output adds an image to the page; it does not overwrite the original file.</p>
+      <h2>Verify the signed output</h2>
+      <p>Open the downloaded PDF in a separate viewer. Confirm that the signature appears on the correct page, is readable, and does not cover required text or a signature line. If the document also needs dates, legal names, or witness fields, add those with an appropriate authorized workflow rather than assuming the signature alone completes the process.</p>
+      <p>For legally significant or regulated transactions, use a certificate-based signing service that satisfies the required identity, retention, and audit requirements. Do not use a visual signature to bypass an approval or authentication process.</p>
+    `,
+  },
+  {
+    slug: "best-free-pdf-tools-for-students",
+    title: "Best Free PDF Tools for Students",
+    excerpt: "A focused guide to choosing PDF tools for notes, assignments, reading, and document preparation without unnecessary software.",
+    date: "2026-12-24",
+    updated: "2026-12-24",
+    category: "Guide",
+    readTime: "7 min read",
+    image: "/og-image.png",
+    imageAlt: "Student organizing PDF study files",
+    targetKeyword: "free PDF tools for students",
+    outline: ["Prepare lecture notes", "Manage assignment files", "Keep document access clear"],
+    content: `
+      <h2>Choose tools by task</h2>
+      <p>The best PDF workflow for a student depends on the task. Reading and note preparation often need page extraction or OCR. Assignment submission often needs merging, splitting, compression, and file-size checks. Group work may need page reordering or a signed cover sheet.</p>
+      <p>Start with a clear folder structure and keep original copies. A renamed output should not replace a source that contains a later version or faculty feedback.</p>
+      <h2>Useful study workflows</h2>
+      <ul>
+        <li>Use <a href="/merge-pdf">Merge PDF</a> to combine lecture handouts or application forms in reading order.</li>
+        <li>Use <a href="/extract-pages">Extract Pages</a> to create a shorter reading packet instead of sharing every chapter.</li>
+        <li>Use <a href="/ocr-pdf">OCR PDF</a> to create searchable text from a scanned article or handout.</li>
+        <li>Use <a href="/pdf-to-word">PDF to Word</a> for editable extraction when the source has selectable text and layout cleanup is acceptable.</li>
+        <li>Use <a href="/compress-pdf">Compress PDF</a> to test whether an image-heavy assignment becomes smaller, while keeping in mind that its text becomes rasterized.</li>
+      </ul>
+      <h2>Check submission requirements</h2>
+      <p>Some school portals limit file size, allow only PDF attachments, or reject flattened text. Read the exact requirement before converting or compressing. A successful download does not prove that the portal will accept every PDF feature or that OCR text is accurate.</p>
+      <p>Do not upload confidential student records unless the processing and retention practices match the institution's rules. Prefer browser-local tools for sensitive files and keep a separate source copy until the instructor confirms receipt.</p>
+      <h2>Verify the final document</h2>
+      <p>Open the output, inspect the first and last pages, check the page count, and confirm that names and page numbers are readable. For a long document, review a few pages in the middle as well. Compare important tables, formulas, and scanned text against the original.</p>
+    `,
+  },
+  {
+    slug: "how-to-create-one-pdf-from-multiple-images",
+    title: "How to Convert Multiple Images into One PDF",
+    excerpt: "Arrange JPG, PNG, or WebP images into one PDF and review the pages before sharing.",
+    date: "2026-12-24",
+    updated: "2026-12-24",
+    category: "How-to",
+    readTime: "5 min read",
+    image: "/og-image.png",
+    imageAlt: "Multiple images arranged in a PDF",
+    targetKeyword: "convert multiple images to one PDF",
+    outline: ["Prepare the images", "Arrange the pages", "Create and inspect the PDF"],
+    content: `
+      <h2>Prepare image files</h2>
+      <p>Combining several photos or screenshots into a PDF is useful for receipts, application evidence, class assignments, and simple reports. The final page order should be decided before conversion. Name files with numbered prefixes or arrange them in the selected-image list.</p>
+      <p>Use clear, properly oriented source images. Rotate or crop a photo in a photo editor before conversion if the original angle or margins are incorrect. Keep the originals until the PDF has been reviewed.</p>
+      <h2>Create the PDF</h2>
+      <ol>
+        <li>Open <a href="/image-to-pdf">Image to PDF</a> and select JPG, PNG, or WebP images.</li>
+        <li>Review the thumbnails and remove unwanted files.</li>
+        <li>Create the PDF and download one document.</li>
+        <li>Open the result and check page order, image clipping, and readability.</li>
+      </ol>
+      <p>The browser workflow places each source image on an A4 PDF page. It does not combine multiple images onto one page unless the selected workflow supports that layout. The output contains page images rather than editable text.</p>
+      <h2>Choose the right formats</h2>
+      <p>JPEG is compact for photographs, PNG preserves sharper graphics and transparency more predictably, and WebP is supported where the browser can decode it. Transparency may be rendered on a page background rather than preserved as an interactive PDF layer.</p>
+      <p>If the PDF needs searchable text, run <a href="/ocr-pdf">OCR PDF</a> after creating the document. For a larger source set, test performance and keep the combined image size within the tool's displayed limits.</p>
+    `,
+  },
 ];
 
 export default posts;

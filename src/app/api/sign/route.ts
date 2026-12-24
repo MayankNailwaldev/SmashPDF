@@ -58,6 +58,9 @@ export async function POST(request: Request) {
     if (!Number.isFinite(x) || !Number.isFinite(y)) {
       return Response.json({ error: "The signature position is invalid." }, { status: 400 });
     }
+    if (x < 0 || y < 0 || x + width > pageWidth || y + height > page.getSize().height) {
+      return Response.json({ error: "The signature position falls outside the PDF page." }, { status: 400 });
+    }
 
     page.drawImage(embedded, { x, y, width, height });
     const output = await pdf.save();

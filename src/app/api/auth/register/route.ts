@@ -6,6 +6,9 @@ const USERS_PATH = path.join(process.cwd(), "data", "users.json");
 
 export async function POST(request: Request) {
   try {
+    if (process.env.NODE_ENV === "production" && process.env.ALLOW_PUBLIC_REGISTRATION !== "true") {
+      return new Response(JSON.stringify({ error: "Registration is disabled" }), { status: 403 });
+    }
     const body: unknown = await request.json();
     if (!body || typeof body !== "object") {
       return new Response(JSON.stringify({ error: "email and password required" }), { status: 400 });

@@ -11,6 +11,7 @@ const staticPages = [
   { path: "/contact", frequency: "monthly" as const, priority: 0.5 },
   { path: "/privacy-policy", frequency: "yearly" as const, priority: 0.4 },
   { path: "/terms-of-service", frequency: "yearly" as const, priority: 0.4 },
+  { path: "/cookie-policy", frequency: "yearly" as const, priority: 0.3 },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -28,7 +29,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly" as const,
       priority: 0.9,
     })),
-    ...posts.map((post) => ({
+    ...posts
+      .filter((post) => post.slug !== "how-to-merge-two-files-into-one-pdf")
+      .map((post) => ({
       url: `${baseUrl}/blog/${post.slug}`,
       lastModified: new Date(post.updated ?? post.date),
       changeFrequency: "yearly" as const,

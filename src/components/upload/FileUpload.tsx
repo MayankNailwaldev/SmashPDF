@@ -96,7 +96,7 @@ export default function FileUpload({
         <div className="mt-3 px-2">
           <div className="flex items-center justify-between">
             <div className="text-sm text-slate-600 dark:text-slate-400">Click or drag files here. Press Enter to open file picker.</div>
-            <div className="text-xs text-slate-400">{multiple ? "Multiple" : "Single"}</div>
+            <div className="text-xs text-slate-600 dark:text-slate-300">{multiple ? "Multiple" : "Single"}</div>
           </div>
         </div>
       </div>

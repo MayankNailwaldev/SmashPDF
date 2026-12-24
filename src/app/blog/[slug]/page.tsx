@@ -22,6 +22,11 @@ const relatedToolSlugs: Record<string, string[]> = {
   "privacy-in-browser-processing": ["/merge-pdf", "/redact-pdf", "/ocr-pdf"],
   "building-a-pdf-workflow": ["/merge-pdf", "/split-pdf", "/reorder-pages"],
   "clean-pdf-metadata": ["/protect-pdf", "/redact-pdf", "/compress-pdf"],
+  "how-to-protect-pdf-with-a-password": ["/protect-pdf", "/unlock-pdf", "/redact-pdf"],
+  "how-to-split-large-pdf-files": ["/split-pdf", "/extract-pages", "/merge-pdf"],
+  "how-to-sign-pdf-documents-online": ["/sign-pdf", "/protect-pdf", "/merge-pdf"],
+  "best-free-pdf-tools-for-students": ["/merge-pdf", "/ocr-pdf", "/compress-pdf"],
+  "how-to-create-one-pdf-from-multiple-images": ["/image-to-pdf", "/pdf-to-image", "/ocr-pdf"],
 };
 
 const getPostTitle = (title: string) => {
@@ -41,10 +46,13 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!post) return { title: "Post not found" };
 
   const title = getPostTitle(post.title);
+  const canonicalPath = slug === "how-to-merge-two-files-into-one-pdf"
+    ? "/blog/how-to-merge-pdfs"
+    : `/blog/${slug}`;
   return {
     title: { absolute: title },
     description: post.excerpt.slice(0, 159),
-    alternates: { canonical: `/blog/${slug}` },
+    alternates: { canonical: canonicalPath },
     openGraph: {
       type: "article",
       title,
@@ -72,7 +80,7 @@ export default async function PostPage({ params }: Params) {
     .filter((tool) => tool !== undefined);
   const articleSchema = {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": "BlogPosting",
     headline: post.title,
     description: post.excerpt,
     image: post.image,

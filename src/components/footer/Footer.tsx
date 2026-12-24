@@ -51,6 +51,7 @@ export default function Footer() {
             <ul className="mt-4 space-y-3 text-sm text-slate-300">
               <li><Link href="/privacy-policy">Privacy policy</Link></li>
               <li><Link href="/terms-of-service">Terms &amp; conditions</Link></li>
+              <li><Link href="/cookie-policy">Cookie policy</Link></li>
             </ul>
           </div>
         </div>

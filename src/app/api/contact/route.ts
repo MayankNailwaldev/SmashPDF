@@ -2,14 +2,59 @@ import nodemailer from "nodemailer";
 import { NextResponse } from "next/server";
 import { PUBLIC_CONTACT_EMAIL } from "@/lib/constants";
 
+const contactRequests = new Map<string, { count: number; resetAt: number }>();
+
+const escapeHtml = (value: string) =>
+  value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+
 // POST /api/contact
 export async function POST(req: Request) {
   try {
-    const body = await req.json();
-    const { name, email, message } = body;
-    if (!name || !email || !message) {
+    const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
+      req.headers.get("x-real-ip") ??
+      "unknown";
+    const now = Date.now();
+    const existing = contactRequests.get(ip);
+    if (!existing || existing.resetAt <= now) {
+      contactRequests.set(ip, { count: 1, resetAt: now + 15 * 60 * 1000 });
+    } else if (existing.count >= 5) {
+      return NextResponse.json(
+        { error: "Too many messages. Please wait before trying again." },
+        { status: 429, headers: { "Retry-After": "900" } },
+      );
+    } else {
+      existing.count += 1;
+    }
+
+    const body: unknown = await req.json();
+    if (!body || typeof body !== "object") {
       return NextResponse.json({ error: "Missing fields" }, { status: 400 });
     }
+    const { name, email, message } = body as Record<string, unknown>;
+    if (
+      typeof name !== "string" ||
+      typeof email !== "string" ||
+      typeof message !== "string" ||
+      !name.trim() ||
+      !email.trim() ||
+      !message.trim()
+    ) {
+      return NextResponse.json({ error: "Missing fields" }, { status: 400 });
+    }
+    if (name.trim().length > 100 || email.trim().length > 254 || message.trim().length > 5000) {
+      return NextResponse.json({ error: "One or more fields are too long." }, { status: 413 });
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      return NextResponse.json({ error: "Please enter a valid email address." }, { status: 400 });
+    }
+
+    const safeName = name.trim();
+    const safeEmail = email.trim();
+    const safeMessage = message.trim();
 
     // Use environment SMTP settings. Configure these in your hosting environment:
     // SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, CONTACT_RECIPIENT
@@ -39,11 +84,11 @@ export async function POST(req: Request) {
 
     const mail = {
       from: user,
-      replyTo: email,
+      replyTo: safeEmail,
       to: recipient,
-      subject: `SmashPDF contact form: ${name}`,
-      text: `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`,
-      html: `<p><strong>Name:</strong> ${name}</p><p><strong>Email:</strong> ${email}</p><p><strong>Message:</strong></p><p>${message.replace(/\n/g, "<br />")}</p>`,
+      subject: `SmashPDF contact form: ${safeName}`,
+      text: `Name: ${safeName}\nEmail: ${safeEmail}\n\nMessage:\n${safeMessage}`,
+      html: `<p><strong>Name:</strong> ${escapeHtml(safeName)}</p><p><strong>Email:</strong> ${escapeHtml(safeEmail)}</p><p><strong>Message:</strong></p><p>${escapeHtml(safeMessage).replace(/\n/g, "<br />")}</p>`,
     };
 
     await transporter.sendMail(mail);

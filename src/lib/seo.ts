@@ -319,8 +319,10 @@ export function getToolMetadata(path: string): Metadata {
   return {
     title: { absolute: title },
     description,
+    robots: { index: true, follow: true },
     alternates: { canonical: path },
     openGraph: {
+      url: `https://smashpdf.online${path}`,
       title,
       description,
       type: "website",

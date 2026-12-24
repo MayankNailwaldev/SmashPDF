@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import Script from "next/script";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/footer/Footer";
 import ProcessingBadge from "@/components/tools/ProcessingBadge";
 import LazyAnalytics from "@/components/analytics/LazyAnalytics";
+import DeferredThirdPartyScripts from "@/components/analytics/DeferredThirdPartyScripts";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -106,42 +106,6 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(siteSchema).replace(/</g, "\\u003c") }}
         />
-        <Script id="monetag-service-worker" strategy="afterInteractive">
-          {`
-              if ("serviceWorker" in navigator) {
-                  window.addEventListener("load", function () {
-                      navigator.serviceWorker.register("/sw.js").catch(function (error) {
-                          console.error("Failed to register Monetag service worker:", error);
-                      });
-                  });
-              }
-          `}
-        </Script>
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              "(function(s){s.dataset.zone='12530748',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))",
-          }}
-        />
-        <Script
-          id="adsense"
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2001698435954114"
-          crossOrigin="anonymous"
-          strategy="lazyOnload"
-        />
-        <Script id="google-analytics-init" strategy="lazyOnload">
-          {`
-              window.dataLayer = window.dataLayer || [];
-              window.gtag = function(){window.dataLayer.push(arguments);};
-              window.gtag('js', new Date());
-              window.gtag('config', 'G-N04QTBQ25S');
-          `}
-        </Script>
-        <Script
-          id="google-analytics"
-          src="https://www.googletagmanager.com/gtag/js?id=G-N04QTBQ25S"
-          strategy="lazyOnload"
-        />
       </head>
       <body className="min-h-full flex min-h-screen flex-col">
         <noscript>
@@ -156,6 +120,7 @@ export default function RootLayout({
         </div>
         <Footer />
         <LazyAnalytics />
+        <DeferredThirdPartyScripts />
       </body>
     </html>
   );

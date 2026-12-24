@@ -62,6 +62,9 @@ export default function PrivacyPolicyPage() {
           <p className="mt-4 text-slate-600 dark:text-slate-300">
             Analytics and advertising may use cookies or similar browser technologies according to their respective settings. Theme preferences may be stored in browser local storage. Browser-based file operations use memory while processing; closing the page releases the page&apos;s in-memory working data. Advertising cookies may be controlled through your browser or the ad provider&apos;s settings.
           </p>
+          <p className="mt-4 text-slate-600 dark:text-slate-300">
+            See the <a href="/cookie-policy" className="text-blue-600 hover:text-blue-700 dark:text-blue-300">Cookie Policy</a> for a summary of analytics, advertising, and browser-storage technologies.
+          </p>
         </section>
 
         <section className="mt-10">

@@ -1,6 +1,6 @@
 import { jsPDF } from "jspdf";
 import JSZip from "jszip";
-import * as XLSX from "xlsx";
+import * as XLSX from "@e965/xlsx";
 
 const PDFJS_WORKER = `/pdf.worker.min.mjs`;
 

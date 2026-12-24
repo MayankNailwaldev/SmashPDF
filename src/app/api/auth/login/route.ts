@@ -6,6 +6,9 @@ const USERS_PATH = path.join(process.cwd(), "data", "users.json");
 
 export async function POST(request: Request) {
   try {
+    if (!process.env.JWT_SECRET) {
+      return new Response(JSON.stringify({ error: "Authentication is not configured" }), { status: 503 });
+    }
     const body: unknown = await request.json();
     if (!body || typeof body !== "object") {
       return new Response(JSON.stringify({ error: "email and password required" }), { status: 400 });

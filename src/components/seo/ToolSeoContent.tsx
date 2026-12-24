@@ -81,6 +81,20 @@ export default function ToolSeoContent({ slug: pathname }: { slug: string }) {
       acceptedAnswer: { "@type": "Answer", text: faq.answer },
     })),
   };
+  const softwareApplicationSchema = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: tool.title,
+    applicationCategory: "UtilitiesApplication",
+    operatingSystem: "Web",
+    url: `${siteUrl}${pathname}`,
+    description,
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "USD",
+    },
+  };
   const howToSchema = {
     "@context": "https://schema.org",
     "@type": "HowTo",
@@ -96,6 +110,18 @@ export default function ToolSeoContent({ slug: pathname }: { slug: string }) {
 
   return (
     <>
+      <nav className="mx-auto max-w-5xl px-6 pt-8 text-sm text-slate-600 dark:text-slate-400" aria-label="Breadcrumb">
+        <ol className="flex flex-wrap items-center gap-2">
+          {breadcrumbItems.map((item, index) => (
+            <li key={item.item} className="flex items-center gap-2">
+              {index > 0 && <span aria-hidden="true">/</span>}
+              {index === breadcrumbItems.length - 1
+                ? <span aria-current="page">{item.name}</span>
+                : <Link className="underline underline-offset-4" href={index === 0 ? "/" : item.item.replace(siteUrl, "")}>{item.name}</Link>}
+            </li>
+          ))}
+        </ol>
+      </nav>
       <section className="mx-auto mt-16 max-w-5xl px-6 pb-16 text-slate-700 dark:text-slate-300" aria-labelledby="tool-guide-title">
         <h2 id="tool-guide-title" className="text-3xl font-bold text-slate-900 dark:text-white">{tool.title}: practical guide</h2>
         <p className="mt-4 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium dark:border-slate-700 dark:bg-slate-900" role="note">
@@ -147,6 +173,7 @@ export default function ToolSeoContent({ slug: pathname }: { slug: string }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(faqSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(howToSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(softwareApplicationSchema) }} />
     </>
   );
 }
